@@ -163,7 +163,7 @@ def build(lang):
         visual = f'''
   <div class="hero__visual" aria-hidden="true">
     <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="{A(hp["shot"])}" alt="" width="900" height="560" fetchpriority="high"></div>
-    <div class="phone"><img src="{A(hp["phone"][0])}" alt="" width="270" height="585"></div>
+    <div class="phone"><img src="{A(hp["phone"][0])}" alt="" width="540" height="960"></div>
     <div class="float float--a">{icon("check")}<span>{e(U["hero_badge"])}</span></div>
     <div class="float float--b"><b>{e(U["stats"][1][0])}</b><span>{e(U["stats"][1][1])}</span></div>
   </div>'''
@@ -225,7 +225,7 @@ def build(lang):
         dl = f'<span class="dl">{ICONS["dl"]}{p["downloads"]} {e(U["downloads"])}</span>' if p.get("downloads") else ""
         if M.get("phone"):
             media = '<div class="media media--app">' + "".join(
-                f'<img src="{A(s)}" alt="{e(alt)} — {k + 1}" width="270" height="585" loading="lazy" decoding="async">' for k, s in enumerate(M["phone"][:3])) + "</div>"
+                f'<img src="{A(s)}" alt="{e(alt)} — {k + 1}" width="540" height="960" loading="lazy" decoding="async">' for k, s in enumerate(M["phone"][:3])) + "</div>"
         elif M.get("shot"):
             media = f'<div class="media media--web"><img src="{A(M["shot"])}" alt="{e(alt)}" width="900" height="560" loading="lazy" decoding="async"></div>'
         else:
@@ -270,7 +270,7 @@ def build(lang):
     about = f'''
 <section class="sec sec--alt" id="about">
   <div class="wrap about rv">
-    <div class="about__pic" aria-hidden="true">MA</div>
+    <img class="about__pic" src="{A("assets/michael-adel.webp")}" alt="{e(U["photo_alt"])}" width="640" height="800" loading="lazy" decoding="async">
     <div>
       <h2>{e(U["about_title"])}</h2>
       <p>{e(U["about_body"])}</p>
