@@ -1,0 +1,73 @@
+{
+ "el-hawy": {
+  "icon": "assets/img/p/el-hawy/icon.webp",
+  "phone": [
+   "assets/img/p/el-hawy/app-0.webp",
+   "assets/img/p/el-hawy/app-1.webp",
+   "assets/img/p/el-hawy/app-2.webp"
+  ],
+  "shot": "assets/img/p/el-hawy/site.webp",
+  "full": "assets/img/p/el-hawy/site-full.webp",
+  "site_icon": "assets/img/p/el-hawy/site-icon.webp"
+ },
+ "kyrillos-kased": {
+  "icon": "assets/img/p/kyrillos-kased/icon.webp",
+  "phone": [
+   "assets/img/p/kyrillos-kased/app-0.webp",
+   "assets/img/p/kyrillos-kased/app-1.webp",
+   "assets/img/p/kyrillos-kased/app-2.webp"
+  ],
+  "shot": "assets/img/p/kyrillos-kased/site.webp",
+  "full": "assets/img/p/kyrillos-kased/site-full.webp",
+  "site_icon": "assets/img/p/kyrillos-kased/site-icon.webp"
+ },
+ "yalla-arabi": {
+  "icon": "assets/img/p/yalla-arabi/icon.webp",
+  "phone": [
+   "assets/img/p/yalla-arabi/app-0.webp",
+   "assets/img/p/yalla-arabi/app-1.webp",
+   "assets/img/p/yalla-arabi/app-2.webp"
+  ],
+  "shot": "assets/img/p/yalla-arabi/site.webp",
+  "full": "assets/img/p/yalla-arabi/site-full.webp",
+  "site_icon": "assets/img/p/yalla-arabi/site-icon.webp"
+ },
+ "dr-mena-fawzy": {
+  "shot": "assets/img/p/dr-mena-fawzy/site.webp",
+  "full": "assets/img/p/dr-mena-fawzy/site-full.webp"
+ },
+ "waslaa-tech": {
+  "shot": "assets/img/p/waslaa-tech/site.webp",
+  "full": "assets/img/p/waslaa-tech/site-full.webp",
+  "site_icon": "assets/img/p/waslaa-tech/site-icon.webp"
+ },
+ "mena-shikorel": {
+  "shot": "assets/img/p/mena-shikorel/site.webp",
+  "full": "assets/img/p/mena-shikorel/site-full.webp",
+  "site_icon": "assets/img/p/mena-shikorel/site-icon.webp"
+ },
+ "my-network": {
+  "icon": "assets/img/p/my-network/icon.webp",
+  "phone": [
+   "assets/img/p/my-network/app-0.webp",
+   "assets/img/p/my-network/app-1.webp",
+   "assets/img/p/my-network/app-2.webp"
+  ]
+ },
+ "elmnasa": {
+  "icon": "assets/img/p/elmnasa/icon.webp",
+  "phone": [
+   "assets/img/p/elmnasa/app-0.webp",
+   "assets/img/p/elmnasa/app-1.webp",
+   "assets/img/p/elmnasa/app-2.webp"
+  ]
+ },
+ "dahab": {
+  "icon": "assets/img/p/dahab/icon.webp",
+  "phone": [
+   "assets/img/p/dahab/app-0.webp",
+   "assets/img/p/dahab/app-1.webp",
+   "assets/img/p/dahab/app-2.webp"
+  ]
+ }
+}

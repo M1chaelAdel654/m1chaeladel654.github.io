@@ -1,0 +1,721 @@
+{
+  "site": {
+    "url": "https://m1chaeladel654.github.io",
+    "name": {
+      "en": "Michael Adel",
+      "ar": "مايكل عادل"
+    },
+    "email": "Michaeladel654@gmail.com",
+    "phone": "+201500363467",
+    "whatsapp": "201500363467",
+    "links": {
+      "linkedin": "",
+      "github": "https://github.com/M1chaelAdel654",
+      "youtube": ""
+    }
+  },
+  "seo": {
+    "en": {
+      "title": "Michael Adel | Flutter & Mobile App Developer in Egypt",
+      "description": "Michael Adel is a Flutter developer building Android, iOS and web apps for businesses in Egypt and the Gulf: education platforms, clinics, payments (Paymob) and management systems. Based in Minya, serving Cairo, Beni Suef, Assiut, Saudi Arabia, UAE and Kuwait.",
+      "keywords": "Flutter developer Egypt, mobile app developer Egypt, Android app developer, hire Flutter developer, app developer Cairo, app developer Minya, app developer Saudi Arabia, educational platform developer"
+    },
+    "ar": {
+      "title": "مايكل عادل | مبرمج تطبيقات موبايل وفلاتر في مصر",
+      "description": "مايكل عادل مبرمج تطبيقات موبايل Flutter ومواقع ويب للشركات في مصر والخليج: منصات تعليمية للمدرسين، مواقع عيادات، ربط بوابات الدفع (Paymob) وأنظمة إدارة. نخدم المنيا وبني سويف وأسيوط والقاهرة والسعودية والإمارات والكويت.",
+      "keywords": "مبرمج تطبيقات, مبرمج تطبيقات موبايل, مبرمج فلاتر, عمل تطبيق اندرويد, مبرمج تطبيقات في المنيا, مبرمج تطبيقات في القاهرة, عمل منصة تعليمية, مبرمج تطبيقات في السعودية"
+    }
+  },
+  "ui": {
+    "en": {
+      "nav": {
+        "work": "Work",
+        "services": "Services",
+        "about": "About",
+        "stack": "Stack",
+        "contact": "Contact"
+      },
+      "switch": "عربي",
+      "debug": "debugPaint",
+      "hero_eyebrow": "Flutter Developer · Mobile & Web · Egypt",
+      "hero_h1_name": "Michael Adel",
+      "hero_h1_role": "Flutter & Mobile App Developer",
+      "hero_lead": "I build mobile apps that ship to real users. 18+ production apps for teachers, clinics, accountants and network companies across Egypt and the Gulf — and I teach Computer Science at Nahda University.",
+      "cta_primary": "Start a project",
+      "cta_secondary": "See the work",
+      "stat_apps": "apps shipped",
+      "stat_videos": "Flutter videos",
+      "stat_views": "YouTube views",
+      "stat_gpa": "GPA · ranked 4th",
+      "built_for": "Built for",
+      "work_title": "Apps people actually use.",
+      "work_lead": "From learning platforms for teachers and their students to clinic booking with online payment — each one designed, built and shipped end-to-end.",
+      "filter_all": "All",
+      "cat": {
+        "education": "Education",
+        "health": "Healthcare",
+        "business": "Business",
+        "network": "Networking",
+        "finance": "Finance"
+      },
+      "link_play": "Google Play",
+      "link_web": "Website",
+      "link_video": "Video",
+      "services_title": "What I can build for you.",
+      "services_lead": "Whether you are a teacher, a clinic, a startup or a company — you get a clean, fast app that is easy to grow.",
+      "about_title": "Developer by day. Teaching assistant by… also day.",
+      "about_body": "I graduated in Computer Science from Nahda University in 2024 with a 3.73 GPA, ranked 4th in my class — and stayed on as a Teaching Assistant at the Faculty of Computer Science. Teaching keeps my fundamentals sharp; building real apps for real clients keeps them honest. On YouTube I share what I learn with the Flutter community.",
+      "stack_title": "pubspec.yaml",
+      "stack_lead": "The tools I reach for every day.",
+      "contact_title": "Have an app in mind?",
+      "contact_lead": "Tell me about your idea. I usually reply the same day.",
+      "contact_whatsapp": "Chat on WhatsApp",
+      "contact_email": "Send an email",
+      "areas_title": "Working with clients in",
+      "footer": "Designed & built by Michael Adel · Mickode",
+      "downloads": "downloads"
+    },
+    "ar": {
+      "nav": {
+        "work": "الأعمال",
+        "services": "الخدمات",
+        "about": "عني",
+        "stack": "الأدوات",
+        "contact": "تواصل"
+      },
+      "switch": "English",
+      "debug": "debugPaint",
+      "hero_eyebrow": "مطوّر Flutter · موبايل وويب · مصر",
+      "hero_h1_name": "مايكل عادل",
+      "hero_h1_role": "مبرمج تطبيقات موبايل Flutter",
+      "hero_lead": "أبني تطبيقات موبايل حقيقية بيستخدمها ناس كل يوم. أكثر من 18 تطبيق منشور لمدرسين وعيادات ومكاتب محاسبة وشركات إنترنت في مصر والخليج — وأعمل معيدًا بكلية علوم الحاسب بجامعة النهضة.",
+      "cta_primary": "ابدأ مشروعك",
+      "cta_secondary": "شوف الأعمال",
+      "stat_apps": "تطبيق منشور",
+      "stat_videos": "فيديو Flutter",
+      "stat_views": "مشاهدة على يوتيوب",
+      "stat_gpa": "تقدير · الرابع على الدفعة",
+      "built_for": "اشتغلت مع",
+      "work_title": "تطبيقات بيستخدمها ناس بجد.",
+      "work_lead": "من منصات تعليمية للمدرسين وطلابهم إلى حجز العيادات بالدفع الإلكتروني — كل مشروع متصمم ومتنفذ ومنشور من الألف للياء.",
+      "filter_all": "الكل",
+      "cat": {
+        "education": "تعليم",
+        "health": "صحة",
+        "business": "إدارة أعمال",
+        "network": "شبكات",
+        "finance": "مالية"
+      },
+      "link_play": "جوجل بلاي",
+      "link_web": "الموقع",
+      "link_video": "فيديو",
+      "services_title": "أقدر أعملك إيه؟",
+      "services_lead": "سواء كنت مدرس أو عيادة أو شركة ناشئة أو مؤسسة — هتاخد تطبيق سريع ونظيف وسهل يكبر معاك.",
+      "about_title": "مطوّر في الشغل، ومعيد في الكلية.",
+      "about_body": "اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 بتقدير 3.73 والرابع على الدفعة، واتعينت معيد في نفس الكلية. التدريس بيخلي أساسياتي قوية، والشغل مع عملاء حقيقيين بيخليني عملي. وعلى يوتيوب بشارك اللي بتعلمه مع مجتمع Flutter.",
+      "stack_title": "pubspec.yaml",
+      "stack_lead": "الأدوات اللي بشتغل بيها كل يوم.",
+      "contact_title": "عندك فكرة تطبيق؟",
+      "contact_lead": "احكيلي عن فكرتك. غالبًا برد في نفس اليوم.",
+      "contact_whatsapp": "كلمني واتساب",
+      "contact_email": "ابعت إيميل",
+      "areas_title": "بشتغل مع عملاء في",
+      "footer": "تصميم وتطوير مايكل عادل · Mickode",
+      "downloads": "تحميل"
+    }
+  },
+  "areas": {
+    "en": [
+      "Minya",
+      "Beni Suef",
+      "Assiut",
+      "Cairo",
+      "Giza",
+      "Alexandria",
+      "Saudi Arabia",
+      "UAE",
+      "Kuwait",
+      "Qatar"
+    ],
+    "ar": [
+      "المنيا",
+      "بني سويف",
+      "أسيوط",
+      "القاهرة",
+      "الجيزة",
+      "الإسكندرية",
+      "السعودية",
+      "الإمارات",
+      "الكويت",
+      "قطر"
+    ]
+  },
+  "services": [
+    {
+      "widget": "MobileApp",
+      "en": {
+        "title": "Flutter mobile apps",
+        "body": "Android & iOS from one codebase. Clean Architecture, BLoC, offline-ready and published to the stores for you."
+      },
+      "ar": {
+        "title": "تطبيقات موبايل Flutter",
+        "body": "أندرويد و iOS بكود واحد. Clean Architecture و BLoC، وبرفعهولك على المتاجر."
+      }
+    },
+    {
+      "widget": "LearningPlatform",
+      "en": {
+        "title": "Platforms for teachers",
+        "body": "App + website + admin panel: courses, videos, exams, codes & payments, student ranking. Your brand, your students."
+      },
+      "ar": {
+        "title": "منصات تعليمية للمدرسين",
+        "body": "تطبيق + موقع + لوحة تحكم: كورسات وفيديوهات وامتحانات وأكواد ودفع وترتيب الطلاب. باسمك وببراندك."
+      }
+    },
+    {
+      "widget": "BusinessWebsite",
+      "en": {
+        "title": "Websites for clinics & companies",
+        "body": "Fast, SEO-ready websites with online booking, blogs and dashboards — built to show up on Google."
+      },
+      "ar": {
+        "title": "مواقع للعيادات والشركات",
+        "body": "مواقع سريعة ومهيأة لمحركات البحث، فيها حجز أونلاين ومدونة ولوحة تحكم — عشان تظهر في جوجل."
+      }
+    },
+    {
+      "widget": "PaymentGateway",
+      "en": {
+        "title": "Payment integration",
+        "body": "Paymob and other gateways — checkout, callbacks, validation and every edge case handled."
+      },
+      "ar": {
+        "title": "ربط بوابات الدفع",
+        "body": "Paymob وغيرها — الدفع والتأكيد والتحقق والتعامل مع كل حالات الخطأ."
+      }
+    },
+    {
+      "widget": "CustomSystem",
+      "en": {
+        "title": "Management systems",
+        "body": "Attendance, accounting, church and network management — with reports exported to Excel."
+      },
+      "ar": {
+        "title": "أنظمة إدارة مخصصة",
+        "body": "حضور وغياب، محاسبة، إدارة كنائس وشبكات — مع تقارير Excel."
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "when": "Now",
+      "en": {
+        "title": "Teaching Assistant",
+        "org": "Faculty of Computer Science, Nahda University"
+      },
+      "ar": {
+        "title": "معيد",
+        "org": "كلية علوم الحاسب، جامعة النهضة"
+      }
+    },
+    {
+      "when": "2024 →",
+      "en": {
+        "title": "Flutter YouTuber",
+        "org": "42+ videos · 22K+ views"
+      },
+      "ar": {
+        "title": "صانع محتوى Flutter",
+        "org": "+42 فيديو · +22 ألف مشاهدة"
+      }
+    },
+    {
+      "when": "2023 →",
+      "en": {
+        "title": "Flutter Developer",
+        "org": "Freelance · Mickode · 18+ apps"
+      },
+      "ar": {
+        "title": "مطوّر Flutter",
+        "org": "فريلانس · Mickode · +18 تطبيق"
+      }
+    },
+    {
+      "when": "2020 – 2024",
+      "en": {
+        "title": "B.Sc. Computer Science",
+        "org": "Nahda University · GPA 3.73 · 4th"
+      },
+      "ar": {
+        "title": "بكالوريوس علوم الحاسب",
+        "org": "جامعة النهضة · 3.73 · الرابع"
+      }
+    }
+  ],
+  "stack": [
+    [
+      "flutter",
+      "^daily"
+    ],
+    [
+      "dart",
+      "^daily"
+    ],
+    [
+      "flutter_bloc",
+      "^cubit+bloc"
+    ],
+    [
+      "clean_architecture",
+      "^always"
+    ],
+    [
+      "firebase",
+      "^auth+firestore+fcm"
+    ],
+    [
+      "rest_api",
+      "^dio"
+    ],
+    [
+      "paymob",
+      "^payments"
+    ],
+    [
+      "nextjs",
+      "^web"
+    ],
+    [
+      "git",
+      "^github"
+    ],
+    [
+      "solid",
+      "^principles"
+    ]
+  ],
+  "clients": {
+    "en": [
+      "Mr. Abdallah El Hawy",
+      "Mr. Kyrillos Kased",
+      "Yalla Arabi",
+      "Dr. Mena Fawzy",
+      "Waslaa Tech",
+      "MedMisr Direct",
+      "El Malak Church",
+      "Mr. Mena Shikorel"
+    ],
+    "ar": [
+      "أ/ عبدالله الحاوي",
+      "مستر كيرلس قاصد",
+      "يلا عربي",
+      "د. مينا فوزي",
+      "وصلة تك",
+      "MedMisr Direct",
+      "كنيسة الملاك",
+      "أ/ مينا شيكوريل"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "el-hawy",
+      "cat": "education",
+      "featured": true,
+      "color": "#3DDC97",
+      "platforms": [
+        "Android",
+        "Web"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "REST API"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.platform.elhawy",
+        "web": "https://mrabdallaelhawy.online/"
+      },
+      "en": {
+        "name": "El Hawy Science",
+        "desc": "Official science & biology platform of Mr. Abdallah El Hawy: lessons by grade and month, online exams with instant review, grades, attendance, in-app subscriptions and notifications."
+      },
+      "ar": {
+        "name": "حاوي العلوم",
+        "desc": "المنصة الرسمية لأ/ عبدالله الحاوي للعلوم والأحياء: دروس مرتبة بالصف والشهر، امتحانات أونلاين بمراجعة فورية، الدرجات، الحضور، الاشتراكات من التطبيق والإشعارات."
+      },
+      "icon": "flask",
+      "downloads": "100+"
+    },
+    {
+      "slug": "kyrillos-kased",
+      "cat": "education",
+      "featured": true,
+      "color": "#4CC9F0",
+      "platforms": [
+        "Android",
+        "Web"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "REST API"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.platform.kyrilloskased",
+        "web": "https://mrkyrillos-kased.online/"
+      },
+      "en": {
+        "name": "Mr. Kyrillos Kased",
+        "desc": "Math platform for grades 7 to 12: video lessons that resume where you stopped, attachments, online tests with a leaderboard, progress tracking and one-device accounts to protect subscriptions."
+      },
+      "ar": {
+        "name": "مستر كيرلس قاصد",
+        "desc": "منصة رياضيات من أولى إعدادي لتالتة ثانوي: فيديوهات بتكمل من مكان ما وقفت، ملفات ومذكرات، امتحانات أونلاين مع لوحة ترتيب، متابعة التقدم، وحساب مربوط بجهاز واحد لحماية الاشتراك."
+      },
+      "icon": "sigma"
+    },
+    {
+      "slug": "yalla-arabi",
+      "cat": "education",
+      "featured": true,
+      "color": "#FFB454",
+      "platforms": [
+        "Android",
+        "Web"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "REST API"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.platform.yallaarabi",
+        "web": "https://mrmohammadhassanein.site/"
+      },
+      "en": {
+        "name": "Yalla Arabi",
+        "desc": "Arabic-language platform with Mr. Mohammad Hassanein: QR-code attendance, live grades, lessons and subscriptions for students — plus groups, exams, payments and performance reports for the teacher."
+      },
+      "ar": {
+        "name": "يلا عربي",
+        "desc": "منصة اللغة العربية مع أ/ محمد حسانين: حضور بالـ QR Code، الدرجات لحظيًا، الدروس والاشتراكات للطلاب — ومعاها إدارة المجموعات والامتحانات والمدفوعات وتقارير الأداء للمدرس."
+      },
+      "icon": "book",
+      "downloads": "100+"
+    },
+    {
+      "slug": "dr-mena-fawzy",
+      "cat": "health",
+      "featured": true,
+      "color": "#F78FB3",
+      "platforms": [
+        "Web"
+      ],
+      "stack": [
+        "Next.js",
+        "Payments",
+        "SEO"
+      ],
+      "links": {
+        "web": "https://drmenafawzy.com/"
+      },
+      "en": {
+        "name": "Dr. Mena Fawzy Clinic",
+        "desc": "OB/GYN clinic website in Cairo: online booking & lookup, electronic payment, online consultations, a medical blog and calculators."
+      },
+      "ar": {
+        "name": "عيادة د. مينا فوزي",
+        "desc": "موقع عيادة نسا وتوليد بالقاهرة: حجز أونلاين ومتابعة الحجز، دفع إلكتروني، استشارات أونلاين، مدونة طبية وحاسبات."
+      },
+      "icon": "stethoscope"
+    },
+    {
+      "slug": "waslaa-tech",
+      "cat": "network",
+      "featured": true,
+      "color": "#A78BFA",
+      "platforms": [
+        "Web"
+      ],
+      "stack": [
+        "SaaS",
+        "MikroTik",
+        "WhatsApp API"
+      ],
+      "links": {
+        "web": "https://waslaa.tech/"
+      },
+      "en": {
+        "name": "Waslaa Tech",
+        "desc": "SaaS for internet providers in Egypt: manage internet cards, MikroTik servers, devices and line quotas, with WhatsApp alerts and subscriptions."
+      },
+      "ar": {
+        "name": "وصلة تك",
+        "desc": "نظام SaaS لشركات الإنترنت في مصر: إدارة الكروت وسيرفرات MikroTik والأجهزة وباقات الخطوط، مع تنبيهات واتساب واشتراكات."
+      },
+      "icon": "server"
+    },
+    {
+      "slug": "my-network",
+      "cat": "network",
+      "color": "#60A5FA",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "Captive portal",
+        "Speed test"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.michael.untitled7"
+      },
+      "en": {
+        "name": "Shabakty — My Network",
+        "desc": "Companion app for local Wi-Fi networks: log in to the hotspot, check remaining quota, run a speed test and open favourite sites in one tap. 5,000+ downloads."
+      },
+      "ar": {
+        "name": "شبكتي",
+        "desc": "تطبيق لمشتركي شبكات الواي فاي: تسجيل الدخول للشبكة، معرفة الرصيد المتبقي، قياس سرعة الإنترنت، والدخول السريع لمواقع المباريات والتواصل. أكثر من 5 آلاف تحميل."
+      },
+      "icon": "router",
+      "downloads": "5K+"
+    },
+    {
+      "slug": "elmnasa",
+      "cat": "education",
+      "color": "#F59E0B",
+      "icon": "school",
+      "downloads": "1K+",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "REST API"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.mickode.elmnasa"
+      },
+      "en": {
+        "name": "Elmnasa",
+        "desc": "Integrated lessons platform for every stage — primary, middle and secondary — for students and the parents who follow them. 1,000+ downloads."
+      },
+      "ar": {
+        "name": "المنصة",
+        "desc": "منصة دروس متكاملة لكل المراحل — ابتدائي وإعدادي وثانوي — للطالب ولولي الأمر اللي بيتابع ابنه. أكثر من ألف تحميل."
+      }
+    },
+    {
+      "slug": "medmisr-direct",
+      "cat": "health",
+      "featured": true,
+      "color": "#5EEAD4",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "Paymob",
+        "REST API"
+      ],
+      "links": {},
+      "en": {
+        "name": "MedMisr Direct",
+        "desc": "Medical services app with an end-to-end Paymob flow across 3+ transaction types — checkout, callbacks, validation and every error state."
+      },
+      "ar": {
+        "name": "MedMisr Direct",
+        "desc": "تطبيق خدمات طبية بدفع Paymob كامل لأكثر من 3 أنواع معاملات — الدفع والتأكيد والتحقق وكل حالات الخطأ."
+      },
+      "icon": "card-pulse"
+    },
+    {
+      "slug": "mena-shikorel",
+      "cat": "education",
+      "color": "#38BDF8",
+      "platforms": [
+        "Web"
+      ],
+      "stack": [
+        "Web platform",
+        "Courses",
+        "Exams"
+      ],
+      "links": {
+        "web": "https://mr-menashicoril.com/"
+      },
+      "en": {
+        "name": "Mr. Mena Shikorel",
+        "desc": "Learning platform for Mr. Mena Shikorel — social studies & history: courses, exams and student follow-up, with a bold dark design."
+      },
+      "ar": {
+        "name": "أ/ مينا شيكوريل",
+        "desc": "منصة أ/ مينا شيكوريل للدراسات الاجتماعية والتاريخ: كورسات وامتحانات ومتابعة للطلاب، بتصميم داكن مميز."
+      },
+      "icon": "globe-hist"
+    },
+    {
+      "slug": "dahab",
+      "cat": "finance",
+      "color": "#FACC15",
+      "icon": "gold",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "Live prices API",
+        "Calculator"
+      ],
+      "links": {
+        "play": "https://play.google.com/store/apps/details?id=com.mickode.dahab"
+      },
+      "en": {
+        "name": "Dahab — Gold Prices",
+        "desc": "Live gold prices (24, 21, 18 and 14 karat), silver and currency rates against the Egyptian pound, market news, Q&A and a smart calculator for your savings."
+      },
+      "ar": {
+        "name": "دهب",
+        "desc": "أسعار الدهب لحظة بلحظة (عيار 24 و21 و18 و14)، الفضة وأسعار العملات قدام الجنيه، أخبار السوق، أسئلة وأجوبة، وحاسبة ذكية لقيمة مدخراتك."
+      }
+    },
+    {
+      "slug": "attendance-zone",
+      "cat": "education",
+      "color": "#FDE047",
+      "platforms": [
+        "Android",
+        "Desktop"
+      ],
+      "stack": [
+        "Flutter",
+        "Firebase"
+      ],
+      "links": {},
+      "en": {
+        "name": "Attendance Zone",
+        "desc": "Attendance system with a mobile app for students and a desktop app for faculty members."
+      },
+      "ar": {
+        "name": "Attendance Zone",
+        "desc": "نظام حضور وغياب: تطبيق موبايل للطلاب وتطبيق ديسكتوب لأعضاء هيئة التدريس."
+      },
+      "icon": "calendar-check"
+    },
+    {
+      "slug": "mikrotik-manager",
+      "cat": "network",
+      "color": "#60A5FA",
+      "icon": "server",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "MikroTik API",
+        "Notifications"
+      ],
+      "links": {},
+      "en": {
+        "name": "MikroTik Manager",
+        "desc": "Real-time MikroTik monitoring for network admins: automated ping checks, instant outage notifications and rogue DHCP detection."
+      },
+      "ar": {
+        "name": "MikroTik Manager",
+        "desc": "مراقبة شبكات MikroTik لحظيًا لمديري الشبكات: فحص Ping تلقائي، إشعارات فورية عند الانقطاع، واكتشاف DHCP الدخيل."
+      }
+    },
+    {
+      "slug": "el-malak-church",
+      "cat": "business",
+      "color": "#FCA5A5",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "Excel export"
+      ],
+      "links": {},
+      "en": {
+        "name": "El Malak Church",
+        "desc": "Church management system covering every service section, with detailed Excel reports."
+      },
+      "ar": {
+        "name": "كنيسة الملاك",
+        "desc": "نظام إدارة كنيسة يغطي كل الخدمات، مع تقارير Excel تفصيلية لكل قسم."
+      },
+      "icon": "church"
+    },
+    {
+      "slug": "dafter",
+      "cat": "business",
+      "color": "#86EFAC",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "Firebase"
+      ],
+      "links": {},
+      "en": {
+        "name": "Dafter",
+        "desc": "Accounting office app: clients and secure documents, search, tax-due tracking and financial values."
+      },
+      "ar": {
+        "name": "دفتر",
+        "desc": "تطبيق لمكتب محاسبة: العملاء والمستندات، البحث، متابعة الضرائب المستحقة والقيم المالية."
+      },
+      "icon": "ledger"
+    },
+    {
+      "slug": "elebdaa",
+      "cat": "education",
+      "color": "#93C5FD",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "REST API"
+      ],
+      "links": {},
+      "en": {
+        "name": "Elebdaa",
+        "desc": "Mathematics platform for middle and high school: accounts, profile, documents and video content."
+      },
+      "ar": {
+        "name": "الإبداع",
+        "desc": "منصة رياضيات لطلاب الإعدادي والثانوي: حسابات، ملف شخصي، مذكرات وفيديوهات."
+      },
+      "icon": "compass"
+    },
+    {
+      "slug": "easy-bio",
+      "cat": "education",
+      "color": "#BEF264",
+      "platforms": [
+        "Android"
+      ],
+      "stack": [
+        "Flutter",
+        "BLoC",
+        "REST API"
+      ],
+      "links": {},
+      "en": {
+        "name": "Easy Bio",
+        "desc": "Biology platform: login, purchased videos, profile and website — state managed with BLoC."
+      },
+      "ar": {
+        "name": "Easy Bio",
+        "desc": "منصة أحياء: تسجيل دخول، الفيديوهات المشتراة، الملف الشخصي — بإدارة حالة BLoC."
+      },
+      "icon": "dna"
+    }
+  ]
+}
