@@ -415,6 +415,10 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SRC / "assets", DIST / "assets")
+    # root-level files that must stay at the site root (e.g. AdMob's app-ads.txt)
+    for f in ("app-ads.txt",):
+        if (ROOT / f).exists():
+            shutil.copy(ROOT / f, DIST / f)
     (DIST / "index.html").write_text(build("en"), encoding="utf-8")
     (DIST / "ar").mkdir()
     (DIST / "ar" / "index.html").write_text(build("ar"), encoding="utf-8")
