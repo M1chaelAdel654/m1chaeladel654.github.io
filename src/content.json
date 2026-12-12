@@ -78,7 +78,7 @@
       "process_lead": "Clear steps — you know everything up front.",
       "why_title": "Why work with me?",
       "about_title": "Who is Michael?",
-      "about_body": "I'm Michael Adel from Minya, Egypt. I graduated in Computer Science from Nahda University in 2024, ranked 4th in my class, and now work there as a Teaching Assistant. Since 2023 I've been building apps and websites for teachers, doctors and companies in Egypt and the Gulf.",
+      "about_body": "I'm Michael Adel. I graduated in Computer Science from Nahda University in 2024 and was appointed Teaching Assistant at the same faculty. Since 2023 I've been building apps and websites for teachers, doctors and companies in Egypt and the Gulf.",
       "about_points": [
         "Teaching Assistant, Faculty of Computer Science – Nahda University",
         "18+ apps and platforms delivered",
@@ -91,7 +91,8 @@
       "contact_email": "Send an email",
       "areas_title": "Working online with clients in",
       "footer": "Michael Adel · Mobile apps & websites",
-      "float_wa": "WhatsApp"
+      "float_wa": "WhatsApp",
+      "photo_alt": "Michael Adel — mobile app and website developer"
     },
     "ar": {
       "nav": {
@@ -144,7 +145,7 @@
       "process_lead": "خطوات واضحة، وإنت عارف كل حاجة من الأول.",
       "why_title": "ليه تشتغل معايا؟",
       "about_title": "مين مايكل؟",
-      "about_body": "أنا مايكل عادل من المنيا. اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 وكنت الرابع على الدفعة، واتعينت معيد في نفس الكلية. من 2023 وأنا بعمل تطبيقات ومواقع لمدرسين وأطباء وشركات في مصر والخليج.",
+      "about_body": "أنا مايكل عادل. اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 اتعينت معيد في نفس الكلية. من 2023 وأنا بعمل تطبيقات ومواقع لمدرسين وأطباء وشركات في مصر والخليج.",
       "about_points": [
         "معيد بكلية علوم الحاسب – جامعة النهضة",
         "+18 تطبيق ومنصة اتسلّموا",
@@ -157,7 +158,8 @@
       "contact_email": "ابعت إيميل",
       "areas_title": "بشتغل أونلاين مع عملاء في",
       "footer": "مايكل عادل · تطبيقات موبايل ومواقع",
-      "float_wa": "واتساب"
+      "float_wa": "واتساب",
+      "photo_alt": "مايكل عادل — مبرمج تطبيقات موبايل ومواقع"
     }
   },
   "areas": {
