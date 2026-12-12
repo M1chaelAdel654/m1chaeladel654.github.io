@@ -9,21 +9,21 @@
     "phone": "+201500363467",
     "whatsapp": "201500363467",
     "links": {
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/m1chael-adel/",
       "github": "https://github.com/M1chaelAdel654",
-      "youtube": ""
+      "youtube": "https://www.youtube.com/@m1chael-adel"
     }
   },
   "seo": {
     "en": {
-      "title": "Michael Adel | Flutter & Mobile App Developer in Egypt",
-      "description": "Michael Adel is a Flutter developer building Android, iOS and web apps for businesses in Egypt and the Gulf: education platforms, clinics, payments (Paymob) and management systems. Based in Minya, serving Cairo, Beni Suef, Assiut, Saudi Arabia, UAE and Kuwait.",
-      "keywords": "Flutter developer Egypt, mobile app developer Egypt, Android app developer, hire Flutter developer, app developer Cairo, app developer Minya, app developer Saudi Arabia, educational platform developer"
+      "title": "Michael Adel | Mobile App & Website Developer in Egypt (Flutter)",
+      "description": "Michael Adel builds mobile apps and websites for teachers, clinics and businesses in Egypt and the Gulf: learning platforms, clinic booking sites, online payments and management systems. 18+ projects delivered, 6K+ Google Play downloads.",
+      "keywords": "app developer Egypt, mobile app developer Egypt, Flutter developer Egypt, hire app developer, learning platform for teachers, clinic website Egypt, app developer Minya, app developer Cairo, app developer Saudi Arabia"
     },
     "ar": {
-      "title": "مايكل عادل | مبرمج تطبيقات موبايل وفلاتر في مصر",
-      "description": "مايكل عادل مبرمج تطبيقات موبايل Flutter ومواقع ويب للشركات في مصر والخليج: منصات تعليمية للمدرسين، مواقع عيادات، ربط بوابات الدفع (Paymob) وأنظمة إدارة. نخدم المنيا وبني سويف وأسيوط والقاهرة والسعودية والإمارات والكويت.",
-      "keywords": "مبرمج تطبيقات, مبرمج تطبيقات موبايل, مبرمج فلاتر, عمل تطبيق اندرويد, مبرمج تطبيقات في المنيا, مبرمج تطبيقات في القاهرة, عمل منصة تعليمية, مبرمج تطبيقات في السعودية"
+      "title": "مايكل عادل | مبرمج تطبيقات موبايل ومواقع في مصر — منصات تعليمية ومواقع عيادات",
+      "description": "مايكل عادل مبرمج تطبيقات موبايل ومواقع للمدرسين والعيادات والشركات في مصر والخليج: عمل منصة تعليمية للمدرس، موقع عيادة بحجز أونلاين، ربط الدفع الإلكتروني وأنظمة إدارة. +18 مشروع اتسلّم و+6 آلاف تحميل على جوجل بلاي.",
+      "keywords": "مبرمج تطبيقات, مبرمج تطبيقات موبايل, عمل تطبيق, عمل منصة تعليمية, منصة تعليمية للمدرسين, عمل موقع عيادة, مبرمج فلاتر, مبرمج تطبيقات في المنيا, مبرمج تطبيقات في القاهرة, مبرمج تطبيقات في السعودية"
     }
   },
   "ui": {
@@ -167,7 +167,7 @@
       "process_lead": "خطوات واضحة، وإنت عارف كل حاجة من الأول.",
       "why_title": "ليه تشتغل معايا؟",
       "about_title": "مين مايكل؟",
-      "about_body": "أنا مايكل عادل. اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 اتعينت معيد في نفس الكلية. من 2023 وأنا بعمل تطبيقات ومواقع لمدرسين وأطباء وشركات في مصر والخليج.",
+      "about_body": "أنا مايكل عادل. اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 واتعينت معيد في نفس الكلية. من 2023 وأنا بعمل تطبيقات ومواقع لمدرسين وأطباء وشركات في مصر والخليج.",
       "about_points": [
         "معيد بكلية علوم الحاسب – جامعة النهضة",
         "+18 تطبيق ومنصة اتسلّموا",
