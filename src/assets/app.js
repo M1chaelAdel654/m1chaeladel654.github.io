@@ -37,4 +37,66 @@
   };
   chips.forEach((c) => c.addEventListener("click", () => filter(c.dataset.g)));
   $$("a[data-go]").forEach((a) => a.addEventListener("click", () => filter(a.dataset.go)));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- rotating word in the hero ---------- */
+  const rot = $(".rot");
+  if (rot && !reduce) {
+    const words = JSON.parse(rot.dataset.words);
+    let i = 0;
+    setInterval(() => {
+      const cur = rot.querySelector("b:not(.out)");
+      const nx = document.createElement("b");
+      nx.className = "in"; nx.textContent = words[(i = (i + 1) % words.length)];
+      rot.append(nx);
+      requestAnimationFrame(() => requestAnimationFrame(() => { nx.className = ""; cur.className = "out"; }));
+      setTimeout(() => cur.remove(), 600);
+    }, 2400);
+  }
+
+  /* ---------- count-up numbers ---------- */
+  const cnt = new IntersectionObserver((en) => en.forEach((x) => {
+    if (!x.isIntersecting) return;
+    cnt.unobserve(x.target);
+    const el = x.target, end = +el.dataset.count, tpl = el.dataset.tpl, t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 1300), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = tpl.replace("#", v);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  if (!reduce) $$("[data-count]").forEach((el) => cnt.observe(el));
+
+  /* ---------- try your app ---------- */
+  const mk = $("#mock");
+  if (mk) {
+    const types = JSON.parse(mk.dataset.types), groups = JSON.parse(mk.dataset.groups);
+    const input = $("#tryName"), cta = $("#tryCta"), sec = $("#try");
+    let type = "teachers";
+    const name = () => input.value.trim() || mk.dataset.default;
+    const render = (full) => {
+      const n = name();
+      $("#mkName").textContent = n;
+      $("#mkLogo").textContent = [...n.replace(/^(mr\.?|dr\.?|مستر|د\.|أ\/)\s*/i, "")][0] || "★";
+      if (full) {
+        const t = types[type];
+        $("#mkHi").textContent = t.hi; $("#mkCard").textContent = t.card; $("#mkVal").textContent = t.value;
+        $("#mkBar").style.width = t.bar + "%";
+        $("#mkTiles").innerHTML = t.tiles.map((x) => `<span class="mk__tile"><i></i>${x.replace(/[<&]/g, "")}</span>`).join("");
+      }
+      const msg = cta.dataset.msg.replace("{name}", n).replace("{type}", groups[type]);
+      cta.href = `https://wa.me/${cta.dataset.num}?text=${encodeURIComponent(msg)}`;
+    };
+    input.addEventListener("input", () => render(false));
+    $$(".seg").forEach((b) => b.addEventListener("click", () => {
+      $$(".seg").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      type = b.dataset.type; render(true);
+    }));
+    $$(".sw").forEach((b) => b.addEventListener("click", () => {
+      $$(".sw").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      mk.style.setProperty("--mc", b.dataset.color); sec.style.setProperty("--mc", b.dataset.color);
+    }));
+    render(false);
+  }
 })();

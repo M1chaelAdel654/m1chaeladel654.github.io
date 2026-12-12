@@ -167,14 +167,22 @@ def build(lang):
     <div class="float float--a">{icon("check")}<span>{e(U["hero_badge"])}</span></div>
     <div class="float float--b"><b>{e(U["stats"][1][0])}</b><span>{e(U["stats"][1][1])}</span></div>
   </div>'''
-    stats = "".join(f'<li><b>{e(v)}</b><span>{e(l)}</span></li>' for v, l in U["stats"])
+    def counted(v):
+        import re
+        m = re.search(r"\d+", v)
+        return f'<b data-count="{m.group()}" data-tpl="{e(v.replace(m.group(), "#", 1))}">{e(v)}</b>' if m else f"<b>{e(v)}</b>"
+    stats = "".join(f'<li>{counted(v)}<span>{e(l)}</span></li>' for v, l in U["stats"])
     clients = "".join(f"<li>{e(c)}</li>" for c in C["clients"][lang])
+    words = U["rotate"]
+    rot = f'<span class="rot" data-words="{e(json.dumps(words, ensure_ascii=False))}"><b>{e(words[0])}</b></span>'
+    underline = '<svg class="hl__u" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C40 6 90 4 197 9" /></svg>'
     hero = f'''
 <section class="hero" id="home">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="eyebrow">{e(U["hero_eyebrow"])}</p>
-      <h1>{e(U["hero_title"])}</h1>
+      <p class="eyebrow">{e(U["rotate_pre"])}{rot}</p>
+      <h1>{e(U["hero_title_pre"])}<span class="hl">{e(U["hero_title_mark"])}{underline}</span>{e(U["hero_title_post"])}</h1>
       <p class="hero__lead">{e(U["hero_lead"])}</p>
       <div class="btns">
         <a class="btn btn--wa" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["cta_primary"])}</a>
@@ -185,13 +193,13 @@ def build(lang):
   </div>
   <div class="wrap clients">
     <p>{e(U["clients_title"])}</p>
-    <ul>{clients}</ul>
+    <div class="marquee"><ul>{clients}</ul><ul aria-hidden="true">{clients}</ul></div>
   </div>
 </section>'''
 
     # ---------- who it's for ----------
     aud = "".join(f'''
-  <article class="aud rv">
+  <article class="aud rv" style="--ac:{ {"teachers": "#6d4aff", "clinics": "#e0457b"}.get(a["group"], "#e8890c") }">
     <div class="aud__ic">{icon(a["icon"])}</div>
     <h3>{e(a[lang]["title"])}</h3>
     <p class="aud__lead">{e(a[lang]["lead"])}</p>
@@ -203,6 +211,41 @@ def build(lang):
   <div class="wrap">
     <div class="sec__head"><h2>{e(U["for_title"])}</h2><p>{e(U["for_lead"])}</p></div>
     <div class="auds">{aud}</div>
+  </div>
+</section>'''
+
+    # ---------- try your app ----------
+    T = C["try"]
+    tdef = T["types"]["teachers"][lang]
+    tdata = {k: v[lang] for k, v in T["types"].items()}
+    ttypes = "".join(f'<button type="button" class="seg" data-type="{k}" aria-pressed="{str(k == "teachers").lower()}">{icon(v["icon"])}{e(U["groups"][k])}</button>' for k, v in T["types"].items())
+    tcols = "".join(f'<button type="button" class="sw" data-color="{c}" style="--sw:{c}" aria-label="{c}" aria-pressed="{str(i == 0).lower()}"></button>' for i, c in enumerate(T["colors"]))
+    tiles = "".join(f'<span class="mk__tile"><i></i>{e(x)}</span>' for x in tdef["tiles"])
+    tryit = f'''
+<section class="sec try" id="try">
+  <div class="wrap try__grid">
+    <div class="try__form rv">
+      <p class="kick">{e(U["try_kicker"])}</p>
+      <h2>{e(U["try_title"])}</h2>
+      <p class="try__lead">{e(U["try_lead"])}</p>
+      <label class="fld"><span>{e(U["try_name"])}</span><input id="tryName" type="text" maxlength="32" placeholder="{e(U["try_name_ph"])}" autocomplete="organization"></label>
+      <div class="fld"><span>{e(U["try_type"])}</span><div class="segs" role="group">{ttypes}</div></div>
+      <div class="fld"><span>{e(U["try_color"])}</span><div class="sws" role="group">{tcols}</div></div>
+      <a class="btn btn--wa" id="tryCta" href="{wa}" target="_blank" rel="noopener" data-msg="{e(U["try_wa"])}" data-num="{SITE["whatsapp"]}">{ICONS["wa"]}{e(U["try_cta"])}</a>
+      <p class="try__note">{e(U["try_note"])}</p>
+    </div>
+    <div class="try__stage" aria-live="polite">
+      <div class="mk" id="mock" style="--mc:{T["colors"][0]}" data-types="{e(json.dumps(tdata, ensure_ascii=False))}" data-default="{e(U["try_default"])}" data-groups="{e(json.dumps(U["groups"], ensure_ascii=False))}">
+        <div class="mk__notch"></div>
+        <div class="mk__screen">
+          <div class="mk__head"><span class="mk__logo" id="mkLogo">{e(U["try_default"][:1])}</span><div><small id="mkHi">{e(tdef["hi"])}</small><b id="mkName">{e(U["try_default"])}</b></div></div>
+          <div class="mk__card"><small id="mkCard">{e(tdef["card"])}</small><strong id="mkVal">{e(tdef["value"])}</strong><div class="mk__bar"><i id="mkBar" style="width:{tdef["bar"]}%"></i></div></div>
+          <div class="mk__tiles" id="mkTiles">{tiles}</div>
+          <div class="mk__nav"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+    </div>
   </div>
 </section>'''
 
@@ -258,7 +301,7 @@ def build(lang):
 <section class="sec" id="process">
   <div class="wrap">
     <div class="sec__head"><h2>{e(U["process_title"])}</h2><p>{e(U["process_lead"])}</p></div>
-    <ol class="steps">{steps}</ol>
+    <ol class="steps" data-line>{steps}</ol>
     <div class="why">
       <h2>{e(U["why_title"])}</h2>
       <ul>{why}</ul>
@@ -295,6 +338,7 @@ def build(lang):
 <section class="sec" id="contact">
   <div class="wrap">
     <div class="cta rv">
+      <div class="cta__deco" aria-hidden="true"><i></i><i></i><i></i></div>
       <h2>{e(U["contact_title"])}</h2>
       <p>{e(U["contact_lead"])}</p>
       <div class="btns">
@@ -327,6 +371,7 @@ def build(lang):
 <main>
 {hero}
 {services}
+{tryit}
 {work}
 {process}
 {about}
