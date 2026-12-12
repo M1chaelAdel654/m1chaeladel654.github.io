@@ -14,7 +14,7 @@
   const top = $(".top"), fab = $(".fab"), hero = $(".hero");
   const onScroll = () => {
     top.classList.toggle("scrolled", scrollY > 8);
-    fab?.classList.toggle("show", scrollY > hero.offsetHeight * .6);
+    fab?.classList.toggle("show", scrollY > (hero ? hero.offsetHeight * .6 : 200));
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
