@@ -16,6 +16,7 @@ ROOT = Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 C = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
 SITE = C["site"]
+ARTICLES = json.loads((SRC / "articles.json").read_text(encoding="utf-8")) if (SRC / "articles.json").exists() else []
 MEDIA = json.loads((SRC / "media.json").read_text(encoding="utf-8")) if (SRC / "media.json").exists() else {}
 from icons import icon  # noqa: E402
 
@@ -106,7 +107,7 @@ def schema(lang):
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
-def head(lang, path="", title=None, desc=None, ld=None, og_type="profile"):
+def head(lang, path="", title=None, desc=None, ld=None, og_type="profile", single=False):
     t = dict(C["seo"][lang])
     if title: t["title"] = title
     if desc: t["description"] = desc
@@ -121,9 +122,9 @@ def head(lang, path="", title=None, desc=None, ld=None, og_type="profile"):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{page_url("en")}{path}">
+{"" if single else f'''<link rel="alternate" hreflang="en" href="{page_url("en")}{path}">
 <link rel="alternate" hreflang="ar" href="{page_url("ar")}{path}">
-<link rel="alternate" hreflang="x-default" href="{page_url("en")}{path}">
+<link rel="alternate" hreflang="x-default" href="{page_url("en")}{path}">'''}
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(SITE["name"][lang])}">
 <meta property="og:title" content="{e(t["title"])}">
@@ -158,12 +159,12 @@ def wa_link(lang):
     return f"https://wa.me/{SITE['whatsapp']}?text={quote(C['ui'][lang]['wa_text'])}"
 
 
-def header_html(lang, path=""):
+def header_html(lang, path="", single=False):
     U = C["ui"][lang]
     other = "ar" if lang == "en" else "en"
     name, wa, home = SITE["name"][lang], wa_link(lang), home_of(lang)
     pre = "" if not path else home
-    nav = "".join(f'<a href="{pre}#{k}">{e(v)}</a>' for k, v in U["nav"].items())
+    nav = "".join(f'<a href="{home if k == "blog" else pre}{"blog/" if k == "blog" else "#" + k}">{e(v)}</a>' for k, v in U["nav"].items())
     return f'''
 <header class="top">
   <div class="wrap top__in">
@@ -172,7 +173,7 @@ def header_html(lang, path=""):
       <a class="nav__cta btn btn--wa btn--sm" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["nav_cta"])}</a>
     </nav>
     <div class="top__tools">
-      <a class="lang" href="{home_of(other)}{path}" hreflang="{other}" lang="{other}">{e(U["switch"])}</a>
+      <a class="lang" href="{home_of(other)}{"" if single else path}" hreflang="{other}" lang="{other}">{e(U["switch"])}</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -193,14 +194,14 @@ def footer_html(lang):
 <a class="fab" href="{wa}" target="_blank" rel="noopener" aria-label="{e(U["float_wa"])}">{ICONS["wa"]}<span>{e(U["float_wa"])}</span></a>'''
 
 
-def page(lang, main_html, path="", **kw):
+def page(lang, main_html, path="", single=False, **kw):
     return f'''<!DOCTYPE html>
 <html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">
 <head>
-{head(lang, path, **kw)}
+{head(lang, path, single=single, **kw)}
 </head>
 <body>
-{header_html(lang, path)}
+{header_html(lang, path, single)}
 <main>
 {main_html}
 </main>
@@ -412,7 +413,102 @@ def build(lang):
   </div>
 </section>'''
 
-    return page(lang, "\n".join([hero, services, tryit, work, process, about, faq, contact]))
+    blog = ""
+    if lang == "ar" and ARTICLES:
+        blog = f'''
+<section class="sec" id="blog">
+  <div class="wrap">
+    <div class="sec__head"><h2>{e(U["blog_title"])}</h2><p>{e(U["blog_lead"])}</p></div>
+    <div class="posts">{"".join(post_card(a) for a in ARTICLES[:3])}</div>
+  </div>
+</section>'''
+    return page(lang, "\n".join([hero, services, tryit, work, process, about, blog, faq, contact]))
+
+
+def inline(t):
+    """Escape text, then turn [label](url) into links."""
+    import re
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+                  lambda m: f'<a href="{m.group(2)}"' + (' target="_blank" rel="noopener"' if m.group(2).startswith("http") else "") + f'>{m.group(1)}</a>', e(t))
+
+
+def plain(t):
+    import re
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+
+
+def post_card(a):
+    U = C["ui"]["ar"]
+    return f'''<a class="post rv" href="/ar/blog/{a["slug"]}/" style="--ac:{a["color"]}">
+  <span class="post__ic">{icon(a["icon"])}</span>
+  <h3>{e(a["title"])}</h3>
+  <p>{e(a["desc"])}</p>
+  <span class="post__meta">{a["minutes"]} {e(U["minutes"])}<b>{e(U["read_more"])}{ICONS["arrow"]}</b></span>
+</a>'''
+
+
+def blog_index():
+    U = C["ui"]["ar"]
+    path = "blog/"
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/ar/">{e(U["home"])}</a><span>/</span><span aria-current="page">{e(U["nav"]["blog"])}</span></nav>
+    <h1>{e(U["blog_title"])}</h1>
+    <p class="pj__lead">{e(U["blog_lead"])}</p>
+    <div class="posts">{"".join(post_card(a) for a in ARTICLES)}</div>
+  </div>
+</section>'''
+    url = page_url("ar") + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Blog", "@id": url, "url": url, "name": U["blog_title"], "inLanguage": "ar", "author": {"@id": f"{BASE}/#person"},
+         "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{url}{a['slug']}/", "datePublished": a["date"]} for a in ARTICLES]},
+        crumbs("ar", [(U["home"], page_url("ar")), (U["nav"]["blog"], url)])]}, ensure_ascii=False, indent=1)
+    return page("ar", main, path, single=True, title=U["blog_page_title"], desc=U["blog_page_desc"], ld=ld)
+
+
+def article_page(a):
+    U, wa = C["ui"]["ar"], wa_link("ar")
+    path = f"blog/{a['slug']}/"
+    out = []
+    for kind, val in a["body"]:
+        if kind == "h2": out.append(f"<h2>{e(val)}</h2>")
+        elif kind == "p": out.append(f"<p>{inline(val)}</p>")
+        elif kind == "ul": out.append('<ul class="ticks">' + "".join(f"<li>{icon('check')}<span>{inline(x)}</span></li>" for x in val) + "</ul>")
+        elif kind == "ol": out.append('<ol class="art__ol">' + "".join(f"<li>{inline(x)}</li>" for x in val) + "</ol>")
+        elif kind == "tip": out.append(f'<aside class="art__tip">{icon("star")}<p>{inline(val)}</p></aside>')
+    qa = "".join(f'<details><summary>{e(q)}<span class="pm" aria-hidden="true"></span></summary><p>{e(x)}</p></details>' for q, x in a.get("faq", []))
+    others = [x for x in ARTICLES if x is not a]
+    main = f'''
+<article class="sec pj art">
+  <div class="wrap art__wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/ar/">{e(U["home"])}</a><span>/</span><a href="/ar/blog/">{e(U["nav"]["blog"])}</a><span>/</span><span aria-current="page">{e(a["title"])}</span></nav>
+    <h1>{e(a["title"])}</h1>
+    <p class="pj__lead">{e(a["desc"])}</p>
+    <a class="art__by" href="/ar/about/"><img src="{A("assets/michael-adel.webp")}" alt="" width="44" height="44"><span><small>{e(U["by"])}</small><b>{e(SITE["name"]["ar"])}</b></span><span class="art__date"><time datetime="{a["date"]}">{a["date"]}</time> · {a["minutes"]} {e(U["minutes"])}</span></a>
+    <div class="art__body">{"".join(out)}</div>
+    {f'<h2 class="pj__h">{e(U["art_faq"])}</h2><div class="faq__list">{qa}</div>' if qa else ""}
+    <div class="cta pj__cta">
+      <div class="cta__deco" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>{e(U["art_cta_t"])}</h2>
+      <p>{e(U["art_cta_l"])}</p>
+      <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a></div>
+    </div>
+    {f'<h2 class="pj__h">{e(U["all_articles"])}</h2><div class="posts posts--2">' + "".join(post_card(x) for x in others) + "</div>" if others else ""}
+  </div>
+</article>'''
+    url = page_url("ar") + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "BlogPosting", "@id": url + "#article", "mainEntityOfPage": url, "headline": a["title"], "description": a["desc"],
+         "inLanguage": "ar", "datePublished": a["date"], "dateModified": a["date"], "image": f"{BASE}/assets/og.jpg",
+         "author": {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "url": page_url("ar") + "about/"},
+         "publisher": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": page_url("ar") + "blog/"}},
+        *([{"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "ar", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a["faq"]]}] if a.get("faq") else []),
+        {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "alternateName": SITE["name"]["ar"], "url": BASE + "/",
+         "image": f"{BASE}/assets/michael-adel.jpg", "sameAs": [v for v in SITE["links"].values() if v]},
+        crumbs("ar", [(U["home"], page_url("ar")), (U["nav"]["blog"], page_url("ar") + "blog/"), (a["title"], url)])]}, ensure_ascii=False, indent=1)
+    return page("ar", main, path, single=True, title=a["title"] + " | مايكل عادل", desc=a["desc"], ld=ld, og_type="article")
 
 
 def has_page(p):
@@ -555,6 +651,7 @@ def llms():
         out.append(f"- {p['en']['name']}{dl}: {p['en']['desc']}" + (f" {link}" if link else ""))
     out += ["", "## Pages", f"- About: {page_url('en')}about/ ({page_url('ar')}about/)"]
     out += [f"- {p['en']['name']}: {page_url('en')}work/{p['slug']}/" for p in C["projects"] if has_page(p)]
+    out += ["", "## Articles (Arabic)"] + [f"- {a['title']}: {page_url('ar')}blog/{a['slug']}/ — {a['desc']}" for a in ARTICLES]
     out += ["", "## About", U["about_body"], "",
             "## Areas served", ", ".join(C["areas"]["en"]) + " (works online).", "",
             "## Contact",
@@ -587,10 +684,18 @@ def main():
                 d = base / "work" / p["slug"]; d.mkdir(parents=True)
                 (d / "index.html").write_text(project_page(lang, p), encoding="utf-8")
 
+    if ARTICLES:
+        (DIST / "ar" / "blog").mkdir()
+        (DIST / "ar" / "blog" / "index.html").write_text(blog_index(), encoding="utf-8")
+        for a in ARTICLES:
+            d = DIST / "ar" / "blog" / a["slug"]; d.mkdir()
+            (d / "index.html").write_text(article_page(a), encoding="utf-8")
+
     today = date.today().isoformat()
     def alt(x):
         return f'<xhtml:link rel="alternate" hreflang="en" href="{page_url("en")}{x}"/><xhtml:link rel="alternate" hreflang="ar" href="{page_url("ar")}{x}"/>'
     urls = "".join(f'<url><loc>{page_url(l)}{x}</loc><lastmod>{today}</lastmod>{alt(x)}</url>' for x in paths for l in ("en", "ar"))
+    urls += "".join(f'<url><loc>{page_url("ar")}{x}</loc><lastmod>{today}</lastmod></url>' for x in ["blog/"] + [f"blog/{a['slug']}/" for a in ARTICLES])
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n',
         encoding="utf-8")
