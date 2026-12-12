@@ -1,10 +1,10 @@
 # Michael Adel — Portfolio
 
 Bilingual (Arabic / English) portfolio of Michael Adel, Flutter & mobile app developer.
-Static, SEO-first site with a "Widget Tree" design.
+Static, SEO-first site with a light, client-friendly design aimed at teachers, clinics and business owners.
 
 ## Edit content
-All text, projects and services live in `src/content.json`.
+All text lives in `src/content.json`: projects, audiences (who it's for), process steps, "why me", FAQ and page copy (`ui`).
 
 ## Build
 ```bash
