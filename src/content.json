@@ -31,13 +31,13 @@
       "nav": {
         "work": "Work",
         "services": "Services",
+        "try": "Try your app",
         "process": "How it works",
         "faq": "FAQ"
       },
       "switch": "عربي",
       "nav_cta": "Contact me",
       "hero_eyebrow": "Mobile apps & websites · Egypt & the Gulf",
-      "hero_title": "Your own app and website — built to bring customers closer.",
       "hero_lead": "I'm Michael Adel. I build mobile apps and websites for teachers, clinics and business owners. Tell me your idea in plain words, and I'll turn it into an app on Google Play and a website that shows up on Google.",
       "cta_primary": "Message me on WhatsApp",
       "cta_secondary": "See my work",
@@ -92,19 +92,41 @@
       "areas_title": "Working online with clients in",
       "footer": "Michael Adel · Mobile apps & websites",
       "float_wa": "WhatsApp",
-      "photo_alt": "Michael Adel — mobile app and website developer"
+      "photo_alt": "Michael Adel — mobile app and website developer",
+      "hero_title_pre": "Your own app and website, ",
+      "hero_title_mark": "in your name",
+      "hero_title_post": " — built to bring customers closer.",
+      "rotate_pre": "Made for ",
+      "rotate": [
+        "teachers",
+        "clinics",
+        "companies",
+        "learning centers",
+        "shop owners"
+      ],
+      "try_kicker": "Try it yourself",
+      "try_title": "See your app before it's built",
+      "try_lead": "Type your business name, pick the type and a color, and see what your app could look like on a phone.",
+      "try_name": "Business name",
+      "try_name_ph": "e.g. Mr. Ahmed Physics",
+      "try_type": "Business type",
+      "try_color": "Favorite color",
+      "try_cta": "Want an app like this? Message me",
+      "try_note": "This is just an illustration — the real design is made to fit your business.",
+      "try_wa": "Hi Michael, I tried the app preview on your site. My business: {name} ({type}). I'd like to know more",
+      "try_default": "Mr. Ahmed Physics"
     },
     "ar": {
       "nav": {
         "work": "أعمالي",
         "services": "الخدمات",
+        "try": "جرّب تطبيقك",
         "process": "خطوات الشغل",
         "faq": "أسئلة شائعة"
       },
       "switch": "English",
       "nav_cta": "تواصل معايا",
       "hero_eyebrow": "تطبيقات موبايل ومواقع · مصر والخليج",
-      "hero_title": "تطبيق وموقع باسمك، يسهّل شغلك ويقرّبك من عملائك.",
       "hero_lead": "أنا مايكل عادل، بعمل تطبيقات موبايل ومواقع للمدرسين والعيادات وأصحاب الأعمال. احكيلي فكرتك بكلامك العادي، وأنا أحوّلها لتطبيق على جوجل بلاي وموقع يظهر في جوجل.",
       "cta_primary": "كلمني على واتساب",
       "cta_secondary": "شوف شغلي",
@@ -159,7 +181,29 @@
       "areas_title": "بشتغل أونلاين مع عملاء في",
       "footer": "مايكل عادل · تطبيقات موبايل ومواقع",
       "float_wa": "واتساب",
-      "photo_alt": "مايكل عادل — مبرمج تطبيقات موبايل ومواقع"
+      "photo_alt": "مايكل عادل — مبرمج تطبيقات موبايل ومواقع",
+      "hero_title_pre": "تطبيق وموقع ",
+      "hero_title_mark": "باسمك",
+      "hero_title_post": "، يسهّل شغلك ويقرّبك من عملائك.",
+      "rotate_pre": "معمول مخصوص ",
+      "rotate": [
+        "للمدرسين",
+        "للعيادات",
+        "للشركات",
+        "للسناتر",
+        "لأصحاب المحلات"
+      ],
+      "try_kicker": "جرّبها بنفسك",
+      "try_title": "شوف تطبيقك قبل ما يتعمل",
+      "try_lead": "اكتب اسم شغلك، اختار النوع واللون، وشوف تطبيقك ممكن يبقى شكله إيه على الموبايل.",
+      "try_name": "اسم شغلك",
+      "try_name_ph": "مثلاً: مستر أحمد للفيزياء",
+      "try_type": "نوع الشغل",
+      "try_color": "اللون المفضّل",
+      "try_cta": "عايز تطبيق زي ده؟ كلمني",
+      "try_note": "ده شكل مبدئي للتوضيح بس، والتصميم الحقيقي بيتعمل على مقاس شغلك.",
+      "try_wa": "أهلاً مايكل، جربت شكل التطبيق على موقعك. اسم شغلي: {name} ({type}) وعايز أعرف التفاصيل",
+      "try_default": "مستر أحمد للفيزياء"
     }
   },
   "areas": {
@@ -932,5 +976,97 @@
         "Yes — everything is done online, and I have clients in Cairo, Upper Egypt and the Gulf."
       ]
     }
-  ]
+  ],
+  "try": {
+    "colors": [
+      "#0e6e66",
+      "#6d4aff",
+      "#e0457b",
+      "#f08c00",
+      "#1f6feb"
+    ],
+    "types": {
+      "teachers": {
+        "icon": "school",
+        "ar": {
+          "hi": "أهلاً يا بطل 👋",
+          "card": "الحصة الجاية",
+          "value": "الفصل التالت – الكهربية",
+          "bar": 72,
+          "tiles": [
+            "الحصص",
+            "الامتحانات",
+            "الدرجات",
+            "الاشتراك"
+          ]
+        },
+        "en": {
+          "hi": "Hi, champ 👋",
+          "card": "Next lesson",
+          "value": "Chapter 3 – Electricity",
+          "bar": 72,
+          "tiles": [
+            "Lessons",
+            "Exams",
+            "Grades",
+            "Subscription"
+          ]
+        }
+      },
+      "clinics": {
+        "icon": "stethoscope",
+        "ar": {
+          "hi": "أهلاً بيك 🌿",
+          "card": "أقرب ميعاد متاح",
+          "value": "النهارده 6:30 م",
+          "bar": 40,
+          "tiles": [
+            "احجز",
+            "استشارة",
+            "مواعيدي",
+            "نصايح طبية"
+          ]
+        },
+        "en": {
+          "hi": "Welcome 🌿",
+          "card": "Next available slot",
+          "value": "Today 6:30 PM",
+          "bar": 40,
+          "tiles": [
+            "Book",
+            "Consult",
+            "My visits",
+            "Health tips"
+          ]
+        }
+      },
+      "business": {
+        "icon": "ledger",
+        "ar": {
+          "hi": "صباح الخير ☀️",
+          "card": "مبيعات النهارده",
+          "value": "12,450 ج.م",
+          "bar": 85,
+          "tiles": [
+            "العملاء",
+            "الفواتير",
+            "التقارير",
+            "المخزن"
+          ]
+        },
+        "en": {
+          "hi": "Good morning ☀️",
+          "card": "Today's sales",
+          "value": "EGP 12,450",
+          "bar": 85,
+          "tiles": [
+            "Clients",
+            "Invoices",
+            "Reports",
+            "Stock"
+          ]
+        }
+      }
+    }
+  }
 }
