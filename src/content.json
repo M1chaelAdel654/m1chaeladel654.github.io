@@ -31,97 +31,133 @@
       "nav": {
         "work": "Work",
         "services": "Services",
-        "about": "About",
-        "stack": "Stack",
-        "contact": "Contact"
+        "process": "How it works",
+        "faq": "FAQ"
       },
       "switch": "عربي",
-      "debug": "debugPaint",
-      "hero_eyebrow": "Flutter Developer · Mobile & Web · Egypt",
-      "hero_h1_name": "Michael Adel",
-      "hero_h1_role": "Flutter & Mobile App Developer",
-      "hero_lead": "I build mobile apps that ship to real users. 18+ production apps for teachers, clinics, accountants and network companies across Egypt and the Gulf — and I teach Computer Science at Nahda University.",
-      "cta_primary": "Start a project",
-      "cta_secondary": "See the work",
-      "stat_apps": "apps shipped",
-      "stat_videos": "Flutter videos",
-      "stat_views": "YouTube views",
-      "stat_gpa": "GPA · ranked 4th",
-      "built_for": "Built for",
-      "work_title": "Apps people actually use.",
-      "work_lead": "From learning platforms for teachers and their students to clinic booking with online payment — each one designed, built and shipped end-to-end.",
+      "nav_cta": "Contact me",
+      "hero_eyebrow": "Mobile apps & websites · Egypt & the Gulf",
+      "hero_title": "Your own app and website — built to bring customers closer.",
+      "hero_lead": "I'm Michael Adel. I build mobile apps and websites for teachers, clinics and business owners. Tell me your idea in plain words, and I'll turn it into an app on Google Play and a website that shows up on Google.",
+      "cta_primary": "Message me on WhatsApp",
+      "cta_secondary": "See my work",
+      "wa_text": "Hi Michael, I have an idea for an app/website and would like to know more",
+      "stats": [
+        [
+          "18+",
+          "projects delivered to clients"
+        ],
+        [
+          "6K+",
+          "downloads on Google Play"
+        ],
+        [
+          "Same day",
+          "my usual reply time"
+        ]
+      ],
+      "hero_badge": "App + website + dashboard",
+      "clients_title": "Trusted by",
+      "for_title": "The right solution for your business",
+      "for_lead": "No tech knowledge needed. Pick what you do and see what you get.",
+      "for_examples": "See examples",
+      "work_title": "Real work, used by real people every day",
+      "work_lead": "These are live projects delivered to clients. Download the app or open the website and try it yourself.",
       "filter_all": "All",
-      "cat": {
-        "education": "Education",
-        "health": "Healthcare",
-        "business": "Business",
-        "network": "Networking",
-        "finance": "Finance"
+      "groups": {
+        "teachers": "Teachers",
+        "clinics": "Clinics",
+        "business": "Businesses"
       },
-      "link_play": "Google Play",
-      "link_web": "Website",
-      "link_video": "Video",
-      "services_title": "What I can build for you.",
-      "services_lead": "Whether you are a teacher, a clinic, a startup or a company — you get a clean, fast app that is easy to grow.",
-      "about_title": "Developer by day. Teaching assistant by… also day.",
-      "about_body": "I graduated in Computer Science from Nahda University in 2024 with a 3.73 GPA, ranked 4th in my class — and stayed on as a Teaching Assistant at the Faculty of Computer Science. Teaching keeps my fundamentals sharp; building real apps for real clients keeps them honest. On YouTube I share what I learn with the Flutter community.",
-      "stack_title": "pubspec.yaml",
-      "stack_lead": "The tools I reach for every day.",
-      "contact_title": "Have an app in mind?",
-      "contact_lead": "Tell me about your idea. I usually reply the same day.",
-      "contact_whatsapp": "Chat on WhatsApp",
+      "more_title": "More delivered projects",
+      "link_play": "Get the app",
+      "link_web": "Open website",
+      "link_video": "Watch video",
+      "downloads": "downloads",
+      "process_title": "How we work together",
+      "process_lead": "Clear steps — you know everything up front.",
+      "why_title": "Why work with me?",
+      "about_title": "Who is Michael?",
+      "about_body": "I'm Michael Adel from Minya, Egypt. I graduated in Computer Science from Nahda University in 2024, ranked 4th in my class, and now work there as a Teaching Assistant. Since 2023 I've been building apps and websites for teachers, doctors and companies in Egypt and the Gulf.",
+      "about_points": [
+        "Teaching Assistant, Faculty of Computer Science – Nahda University",
+        "18+ apps and platforms delivered",
+        "Teaching programming on YouTube — 22K+ views"
+      ],
+      "faq_title": "Frequently asked questions",
+      "contact_title": "Ready to start?",
+      "contact_lead": "Send me your idea — even one line is enough — and I'll reply with the next step and a clear quote.",
+      "contact_whatsapp": "Send a WhatsApp message",
       "contact_email": "Send an email",
-      "areas_title": "Working with clients in",
-      "footer": "Designed & built by Michael Adel · Mickode",
-      "downloads": "downloads"
+      "areas_title": "Working online with clients in",
+      "footer": "Michael Adel · Mobile apps & websites",
+      "float_wa": "WhatsApp"
     },
     "ar": {
       "nav": {
-        "work": "الأعمال",
+        "work": "أعمالي",
         "services": "الخدمات",
-        "about": "عني",
-        "stack": "الأدوات",
-        "contact": "تواصل"
+        "process": "خطوات الشغل",
+        "faq": "أسئلة شائعة"
       },
       "switch": "English",
-      "debug": "debugPaint",
-      "hero_eyebrow": "مطوّر Flutter · موبايل وويب · مصر",
-      "hero_h1_name": "مايكل عادل",
-      "hero_h1_role": "مبرمج تطبيقات موبايل Flutter",
-      "hero_lead": "أبني تطبيقات موبايل حقيقية بيستخدمها ناس كل يوم. أكثر من 18 تطبيق منشور لمدرسين وعيادات ومكاتب محاسبة وشركات إنترنت في مصر والخليج — وأعمل معيدًا بكلية علوم الحاسب بجامعة النهضة.",
-      "cta_primary": "ابدأ مشروعك",
-      "cta_secondary": "شوف الأعمال",
-      "stat_apps": "تطبيق منشور",
-      "stat_videos": "فيديو Flutter",
-      "stat_views": "مشاهدة على يوتيوب",
-      "stat_gpa": "تقدير · الرابع على الدفعة",
-      "built_for": "اشتغلت مع",
-      "work_title": "تطبيقات بيستخدمها ناس بجد.",
-      "work_lead": "من منصات تعليمية للمدرسين وطلابهم إلى حجز العيادات بالدفع الإلكتروني — كل مشروع متصمم ومتنفذ ومنشور من الألف للياء.",
+      "nav_cta": "تواصل معايا",
+      "hero_eyebrow": "تطبيقات موبايل ومواقع · مصر والخليج",
+      "hero_title": "تطبيق وموقع باسمك، يسهّل شغلك ويقرّبك من عملائك.",
+      "hero_lead": "أنا مايكل عادل، بعمل تطبيقات موبايل ومواقع للمدرسين والعيادات وأصحاب الأعمال. احكيلي فكرتك بكلامك العادي، وأنا أحوّلها لتطبيق على جوجل بلاي وموقع يظهر في جوجل.",
+      "cta_primary": "كلمني على واتساب",
+      "cta_secondary": "شوف شغلي",
+      "wa_text": "أهلاً مايكل، عندي فكرة تطبيق/موقع وعايز أعرف التفاصيل",
+      "stats": [
+        [
+          "+18",
+          "مشروع اتسلّم لعملاء"
+        ],
+        [
+          "+6 آلاف",
+          "تحميل على جوجل بلاي"
+        ],
+        [
+          "نفس اليوم",
+          "غالبًا ده وقت الرد"
+        ]
+      ],
+      "hero_badge": "تطبيق + موقع + لوحة تحكم",
+      "clients_title": "ناس وثقوا فيّ",
+      "for_title": "الحل المناسب لشغلك",
+      "for_lead": "مش لازم تفهم في البرمجة. اختار نوع شغلك وشوف هتاخد إيه.",
+      "for_examples": "شوف أمثلة",
+      "work_title": "شغل حقيقي بيستخدمه ناس كل يوم",
+      "work_lead": "دي مشاريع اتسلّمت لعملاء وشغّالة دلوقتي. تقدر تنزّل التطبيق أو تفتح الموقع وتجرّب بنفسك.",
       "filter_all": "الكل",
-      "cat": {
-        "education": "تعليم",
-        "health": "صحة",
-        "business": "إدارة أعمال",
-        "network": "شبكات",
-        "finance": "مالية"
+      "groups": {
+        "teachers": "مدرسين",
+        "clinics": "عيادات",
+        "business": "شركات وأعمال"
       },
-      "link_play": "جوجل بلاي",
-      "link_web": "الموقع",
-      "link_video": "فيديو",
-      "services_title": "أقدر أعملك إيه؟",
-      "services_lead": "سواء كنت مدرس أو عيادة أو شركة ناشئة أو مؤسسة — هتاخد تطبيق سريع ونظيف وسهل يكبر معاك.",
-      "about_title": "مطوّر في الشغل، ومعيد في الكلية.",
-      "about_body": "اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 بتقدير 3.73 والرابع على الدفعة، واتعينت معيد في نفس الكلية. التدريس بيخلي أساسياتي قوية، والشغل مع عملاء حقيقيين بيخليني عملي. وعلى يوتيوب بشارك اللي بتعلمه مع مجتمع Flutter.",
-      "stack_title": "pubspec.yaml",
-      "stack_lead": "الأدوات اللي بشتغل بيها كل يوم.",
-      "contact_title": "عندك فكرة تطبيق؟",
-      "contact_lead": "احكيلي عن فكرتك. غالبًا برد في نفس اليوم.",
-      "contact_whatsapp": "كلمني واتساب",
+      "more_title": "ومشاريع تانية اتسلّمت",
+      "link_play": "نزّل التطبيق",
+      "link_web": "افتح الموقع",
+      "link_video": "شوف فيديو",
+      "downloads": "تحميل",
+      "process_title": "إزاي بنشتغل مع بعض؟",
+      "process_lead": "خطوات واضحة، وإنت عارف كل حاجة من الأول.",
+      "why_title": "ليه تشتغل معايا؟",
+      "about_title": "مين مايكل؟",
+      "about_body": "أنا مايكل عادل من المنيا. اتخرجت من كلية علوم الحاسب بجامعة النهضة سنة 2024 وكنت الرابع على الدفعة، واتعينت معيد في نفس الكلية. من 2023 وأنا بعمل تطبيقات ومواقع لمدرسين وأطباء وشركات في مصر والخليج.",
+      "about_points": [
+        "معيد بكلية علوم الحاسب – جامعة النهضة",
+        "+18 تطبيق ومنصة اتسلّموا",
+        "بشرح البرمجة على يوتيوب لأكتر من 22 ألف مشاهدة"
+      ],
+      "faq_title": "أسئلة بتتسأل كتير",
+      "contact_title": "جاهز نبدأ؟",
+      "contact_lead": "ابعتلي فكرتك ولو في سطر واحد، وهرد عليك بالخطوة الجاية وعرض سعر واضح.",
+      "contact_whatsapp": "ابعت رسالة واتساب",
       "contact_email": "ابعت إيميل",
-      "areas_title": "بشتغل مع عملاء في",
-      "footer": "تصميم وتطوير مايكل عادل · Mickode",
-      "downloads": "تحميل"
+      "areas_title": "بشتغل أونلاين مع عملاء في",
+      "footer": "مايكل عادل · تطبيقات موبايل ومواقع",
+      "float_wa": "واتساب"
     }
   },
   "areas": {
@@ -152,7 +188,6 @@
   },
   "services": [
     {
-      "widget": "MobileApp",
       "en": {
         "title": "Flutter mobile apps",
         "body": "Android & iOS from one codebase. Clean Architecture, BLoC, offline-ready and published to the stores for you."
@@ -163,7 +198,6 @@
       }
     },
     {
-      "widget": "LearningPlatform",
       "en": {
         "title": "Platforms for teachers",
         "body": "App + website + admin panel: courses, videos, exams, codes & payments, student ranking. Your brand, your students."
@@ -174,7 +208,6 @@
       }
     },
     {
-      "widget": "BusinessWebsite",
       "en": {
         "title": "Websites for clinics & companies",
         "body": "Fast, SEO-ready websites with online booking, blogs and dashboards — built to show up on Google."
@@ -185,7 +218,6 @@
       }
     },
     {
-      "widget": "PaymentGateway",
       "en": {
         "title": "Payment integration",
         "body": "Paymob and other gateways — checkout, callbacks, validation and every edge case handled."
@@ -196,7 +228,6 @@
       }
     },
     {
-      "widget": "CustomSystem",
       "en": {
         "title": "Management systems",
         "body": "Attendance, accounting, church and network management — with reports exported to Excel."
@@ -252,48 +283,6 @@
         "org": "جامعة النهضة · 3.73 · الرابع"
       }
     }
-  ],
-  "stack": [
-    [
-      "flutter",
-      "^daily"
-    ],
-    [
-      "dart",
-      "^daily"
-    ],
-    [
-      "flutter_bloc",
-      "^cubit+bloc"
-    ],
-    [
-      "clean_architecture",
-      "^always"
-    ],
-    [
-      "firebase",
-      "^auth+firestore+fcm"
-    ],
-    [
-      "rest_api",
-      "^dio"
-    ],
-    [
-      "paymob",
-      "^payments"
-    ],
-    [
-      "nextjs",
-      "^web"
-    ],
-    [
-      "git",
-      "^github"
-    ],
-    [
-      "solid",
-      "^principles"
-    ]
   ],
   "clients": {
     "en": [
@@ -716,6 +705,230 @@
         "desc": "منصة أحياء: تسجيل دخول، الفيديوهات المشتراة، الملف الشخصي — بإدارة حالة BLoC."
       },
       "icon": "dna"
+    }
+  ],
+  "audiences": [
+    {
+      "group": "teachers",
+      "icon": "school",
+      "ar": {
+        "title": "للمدرسين والسناتر",
+        "lead": "منصة تعليمية باسمك: تطبيق وموقع ولوحة تحكم.",
+        "points": [
+          "طلابك يتفرجوا على الحصص ويحلّوا امتحانات أونلاين",
+          "اشتراكات وأكواد ودفع إلكتروني",
+          "حضور ودرجات وترتيب الطلاب",
+          "حماية الاشتراك: الحساب على جهاز واحد"
+        ]
+      },
+      "en": {
+        "title": "Teachers & learning centers",
+        "lead": "A learning platform in your name: app, website and dashboard.",
+        "points": [
+          "Students watch lessons and take exams online",
+          "Subscriptions, access codes and online payment",
+          "Attendance, grades and student rankings",
+          "Protected subscriptions: one account, one device"
+        ]
+      }
+    },
+    {
+      "group": "clinics",
+      "icon": "stethoscope",
+      "ar": {
+        "title": "للعيادات والأطباء",
+        "lead": "موقع يظهر في جوجل ويجيبلك حجوزات.",
+        "points": [
+          "حجز أونلاين ومتابعة الحجز",
+          "دفع إلكتروني واستشارات أونلاين",
+          "مدونة طبية تساعدك تظهر في البحث",
+          "شكل محترم يطمّن المريض قبل ما يجيلك"
+        ]
+      },
+      "en": {
+        "title": "Clinics & doctors",
+        "lead": "A website that shows up on Google and brings in bookings.",
+        "points": [
+          "Online booking and booking lookup",
+          "Online payment and online consultations",
+          "A medical blog that helps you rank in search",
+          "A professional look that reassures patients"
+        ]
+      }
+    },
+    {
+      "group": "business",
+      "icon": "ledger",
+      "ar": {
+        "title": "للشركات وأصحاب الأعمال",
+        "lead": "نظام يريّحك من الورق والحسابات المتلخبطة.",
+        "points": [
+          "إدارة العملاء والمستندات والحسابات",
+          "تقارير جاهزة تطلع على Excel",
+          "أنظمة لشركات الإنترنت والشبكات",
+          "تنبيهات واتساب لعملائك"
+        ]
+      },
+      "en": {
+        "title": "Companies & business owners",
+        "lead": "A system that frees you from paperwork and messy accounts.",
+        "points": [
+          "Manage clients, documents and accounts",
+          "Ready-made reports exported to Excel",
+          "Systems for internet providers and networks",
+          "WhatsApp alerts for your customers"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "ar": [
+        "نتكلم",
+        "تحكيلي فكرتك على واتساب أو في مكالمة، وأسألك كام سؤال عشان أفهم شغلك كويس."
+      ],
+      "en": [
+        "We talk",
+        "Tell me your idea on WhatsApp or a call. I ask a few questions to understand your business."
+      ]
+    },
+    {
+      "ar": [
+        "عرض سعر واضح",
+        "أبعتلك المميزات والسعر والمدة مكتوبين قبل ما نبدأ، من غير مفاجآت."
+      ],
+      "en": [
+        "A clear quote",
+        "You get the features, price and timeline in writing before we start — no surprises."
+      ]
+    },
+    {
+      "ar": [
+        "التصميم والتنفيذ",
+        "بتشوف الشغل أول بأول وتقول رأيك، ونعدّل لحد ما يبقى زي ما إنت عايز."
+      ],
+      "en": [
+        "Design & build",
+        "You see progress as it happens, give feedback, and we adjust until it's right."
+      ]
+    },
+    {
+      "ar": [
+        "التسليم والنشر",
+        "أرفع التطبيق على جوجل بلاي والموقع على الإنترنت، وأشرحلك تستخدم لوحة التحكم إزاي."
+      ],
+      "en": [
+        "Launch",
+        "I publish the app on Google Play and the website online, and show you how to use your dashboard."
+      ]
+    }
+  ],
+  "why": [
+    {
+      "icon": "star",
+      "ar": [
+        "باسمك وبراندك",
+        "التطبيق والموقع بلوجو وألوان شغلك، وعملاءك يعرفوك إنت."
+      ],
+      "en": [
+        "Your name, your brand",
+        "The app and website carry your logo and colors — customers know you."
+      ]
+    },
+    {
+      "icon": "chat",
+      "ar": [
+        "كلام بسيط من غير مصطلحات",
+        "بشتغل معيد في الجامعة، فمتعود أشرح الحاجات المعقدة ببساطة."
+      ],
+      "en": [
+        "Plain talk, no jargon",
+        "I teach at university, so explaining complex things simply is my day job."
+      ]
+    },
+    {
+      "icon": "devices",
+      "ar": [
+        "موبايل وويب مرة واحدة",
+        "أندرويد وآيفون والويب بيتعملوا مع بعض، فبيوفّر عليك وقت وفلوس."
+      ],
+      "en": [
+        "Mobile and web at once",
+        "Android, iPhone and web are built together, saving you time and money."
+      ]
+    },
+    {
+      "icon": "bolt",
+      "ar": [
+        "رد سريع ومتابعة",
+        "غالبًا برد في نفس اليوم، وبتتابع معايا على واتساب طول فترة الشغل."
+      ],
+      "en": [
+        "Fast replies",
+        "I usually reply the same day, and you can follow along on WhatsApp throughout."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "ar": [
+        "التطبيق أو الموقع بيتكلف كام؟",
+        "السعر بيعتمد على المميزات اللي محتاجها. احكيلي فكرتك على واتساب وأبعتلك عرض سعر واضح من غير أي التزام."
+      ],
+      "en": [
+        "How much does an app or website cost?",
+        "It depends on the features you need. Tell me your idea on WhatsApp and I'll send a clear quote — no commitment."
+      ]
+    },
+    {
+      "ar": [
+        "هياخد وقت قد إيه؟",
+        "على حسب حجم المشروع. المدة بتكون مكتوبة في عرض السعر، وبتتابع الشغل أول بأول."
+      ],
+      "en": [
+        "How long does it take?",
+        "It depends on the project's size. The timeline is written in the quote, and you follow progress as it happens."
+      ]
+    },
+    {
+      "ar": [
+        "أنا مش فاهم في البرمجة، ينفع؟",
+        "طبعًا. معظم عملائي مدرسين وأطباء وأصحاب أعمال. إنت تقول عايز إيه بكلامك، وأنا أتكفّل بالباقي."
+      ],
+      "en": [
+        "I don't know anything about tech. Is that OK?",
+        "Of course. Most of my clients are teachers, doctors and business owners. You describe what you want; I handle the rest."
+      ]
+    },
+    {
+      "ar": [
+        "مين اللي بيرفع التطبيق على جوجل بلاي؟",
+        "أنا. برفعه باسم ولوجو شغلك وبتابع لحد ما يتقبل وينزل للناس."
+      ],
+      "en": [
+        "Who publishes the app on Google Play?",
+        "I do. It goes live with your name and logo, and I follow up until it's approved and available."
+      ]
+    },
+    {
+      "ar": [
+        "ينفع أستقبل فلوس من الطلاب أو العملاء أونلاين؟",
+        "أيوه، بربط بوابات دفع زي Paymob عشان تستقبل المدفوعات جوه التطبيق أو الموقع."
+      ],
+      "en": [
+        "Can I receive payments online?",
+        "Yes. I integrate payment gateways like Paymob so you can collect payments inside the app or website."
+      ]
+    },
+    {
+      "ar": [
+        "بتشتغل مع ناس برا المنيا؟",
+        "أيوه، الشغل كله أونلاين، ومعايا عملاء في القاهرة والصعيد والخليج."
+      ],
+      "en": [
+        "Do you work with clients outside Minya?",
+        "Yes — everything is done online, and I have clients in Cairo, Upper Egypt and the Gulf."
+      ]
     }
   ]
 }
