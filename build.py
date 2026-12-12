@@ -56,8 +56,9 @@ def schema(lang):
         "@graph": [
             {
                 "@type": "Person", "@id": f"{BASE}/#person",
-                "name": SITE["name"]["en"], "alternateName": SITE["name"]["ar"],
-                "jobTitle": ["Flutter Developer", "Mobile App Developer", "Teaching Assistant"],
+                "name": SITE["name"]["en"], "alternateName": [SITE["name"]["ar"], "Michael Adel Flutter Developer", "مايكل عادل مبرمج تطبيقات"],
+                "description": t["description"],
+                "jobTitle": ["Mobile App Developer", "Website Developer", "Flutter Developer", "Teaching Assistant"],
                 "url": BASE + "/", "email": "mailto:" + SITE["email"], "telephone": SITE["phone"],
                 "image": f"{BASE}/assets/michael-adel.jpg",
                 "worksFor": {"@type": "CollegeOrUniversity", "name": "Nahda University — Faculty of Computer Science"},
@@ -72,10 +73,17 @@ def schema(lang):
                 "name": f"{SITE['name']['en']} — Flutter & Mobile App Development",
                 "url": BASE + "/", "telephone": SITE["phone"], "email": SITE["email"],
                 "founder": {"@id": f"{BASE}/#person"}, "priceRange": "$$",
-                "image": f"{BASE}/assets/og.png",
+                "image": f"{BASE}/assets/og.jpg",
                 "address": {"@type": "PostalAddress", "addressRegion": "Minya", "addressCountry": "EG"},
                 "areaServed": [{"@type": "Place", "name": a} for a in areas],
                 "serviceType": [s["en"]["title"] for s in C["services"]],
+                "description": C["seo"]["en"]["description"], "knowsLanguage": ["ar", "en"],
+                "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": SITE["phone"], "availableLanguage": ["Arabic", "English"]},
+            },
+            {
+                "@type": "FAQPage", "@id": f"{page_url(lang)}#faq", "inLanguage": lang,
+                "mainEntity": [{"@type": "Question", "name": q[lang][0],
+                                "acceptedAnswer": {"@type": "Answer", "text": q[lang][1]}} for q in C["faq"]],
             },
             {
                 "@type": "WebSite", "@id": f"{BASE}/#website", "url": BASE + "/",
@@ -118,10 +126,16 @@ def head(lang):
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/assets/og.jpg">
 <meta property="og:locale" content="{"ar_EG" if lang == "ar" else "en_US"}">
 <meta property="og:locale:alternate" content="{"en_US" if lang == "ar" else "ar_EG"}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(SITE["name"][lang])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t["title"])}">
+<meta name="twitter:description" content="{e(t["description"])}">
+<meta name="twitter:image" content="{BASE}/assets/og.jpg">
 <meta name="geo.region" content="EG-MN">
 <meta name="geo.placename" content="Minya, Egypt">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -384,6 +398,29 @@ def build(lang):
 </html>'''
 
 
+def llms():
+    """Plain-text summary for AI assistants (llmstxt.org)."""
+    U, S = C["ui"]["en"], SITE
+    out = [f"# {S['name']['en']} ({S['name']['ar']})", "",
+           f"> {C['seo']['en']['description']}", "",
+           "## Who he helps"]
+    out += [f"- {a['en']['title']}: {a['en']['lead']} " + "; ".join(a["en"]["points"]) for a in C["audiences"]]
+    out += ["", "## Services"] + [f"- {s['en']['title']}: {s['en']['body']}" for s in C["services"]]
+    out += ["", "## Selected work"]
+    for p in C["projects"]:
+        link = p["links"].get("web") or p["links"].get("play") or ""
+        dl = f" ({p['downloads']} downloads)" if p.get("downloads") else ""
+        out.append(f"- {p['en']['name']}{dl}: {p['en']['desc']}" + (f" {link}" if link else ""))
+    out += ["", "## About", U["about_body"], "",
+            "## Areas served", ", ".join(C["areas"]["en"]) + " (works online).", "",
+            "## Contact",
+            f"- WhatsApp: https://wa.me/{S['whatsapp']}", f"- Phone: {S['phone']}", f"- Email: {S['email']}",
+            f"- Website (English): {page_url('en')}", f"- Website (Arabic): {page_url('ar')}"]
+    out += [f"- {k}: {v}" for k, v in S["links"].items() if v]
+    out += ["", "## FAQ"] + [f"- {q['en'][0]} {q['en'][1]}" for q in C["faq"]]
+    return "\n".join(out) + "\n"
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -402,7 +439,10 @@ def main():
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n',
         encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    bots = ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+            "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"]
+    (DIST / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / "llms.txt").write_text(llms(), encoding="utf-8")
     print("Built ->", DIST)
 
 
