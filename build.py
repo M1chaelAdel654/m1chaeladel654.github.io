@@ -494,7 +494,7 @@ def article_page(a):
       <p>{e(U["art_cta_l"])}</p>
       <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a></div>
     </div>
-    {f'<h2 class="pj__h">{e(U["all_articles"])}</h2><div class="posts posts--2">' + "".join(post_card(x) for x in others) + "</div>" if others else ""}
+    {f'<h2 class="pj__h">{e(U["all_articles"])}</h2><div class="posts">' + "".join(post_card(x) for x in others) + "</div>" if others else ""}
   </div>
 </article>'''
     url = page_url("ar") + path
