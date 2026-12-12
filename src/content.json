@@ -114,7 +114,30 @@
       "try_cta": "Want an app like this? Message me",
       "try_note": "This is just an illustration — the real design is made to fit your business.",
       "try_wa": "Hi Michael, I tried the app preview on your site. My business: {name} ({type}). I'd like to know more",
-      "try_default": "Mr. Ahmed Physics"
+      "try_default": "Mr. Ahmed Physics",
+      "details": "Project details",
+      "home": "Home",
+      "work_crumb": "Work",
+      "proj_features": "What's inside",
+      "proj_platforms": "Available on",
+      "proj_group": "Field",
+      "proj_cta_t": "Want something like this for your business?",
+      "proj_cta_l": "Tell me your idea and I'll send a clear quote — no commitment.",
+      "related": "Similar projects",
+      "screens": "Screens from the project",
+      "platforms": {
+        "Android": "Android app",
+        "Web": "Website",
+        "Desktop": "Desktop app",
+        "iOS": "iPhone app"
+      },
+      "about_link": "More about me",
+      "about_page_title": "About Michael Adel | Mobile App & Website Developer in Egypt",
+      "about_page_desc": "Who is Michael Adel? A mobile app and website developer from Minya, Egypt — Computer Science graduate and Teaching Assistant at Nahda University — building learning platforms, clinic websites and business systems for clients in Egypt and the Gulf.",
+      "about_h1": "Michael Adel — Mobile App & Website Developer",
+      "journey": "Journey",
+      "what_i_do": "What I do",
+      "find_me": "Find me online"
     },
     "ar": {
       "nav": {
@@ -203,7 +226,30 @@
       "try_cta": "عايز تطبيق زي ده؟ كلمني",
       "try_note": "ده شكل مبدئي للتوضيح بس، والتصميم الحقيقي بيتعمل على مقاس شغلك.",
       "try_wa": "أهلاً مايكل، جربت شكل التطبيق على موقعك. اسم شغلي: {name} ({type}) وعايز أعرف التفاصيل",
-      "try_default": "مستر أحمد للفيزياء"
+      "try_default": "مستر أحمد للفيزياء",
+      "details": "تفاصيل المشروع",
+      "home": "الرئيسية",
+      "work_crumb": "أعمالي",
+      "proj_features": "اللي في المشروع",
+      "proj_platforms": "متاح على",
+      "proj_group": "المجال",
+      "proj_cta_t": "عايز حاجة زي دي لشغلك؟",
+      "proj_cta_l": "احكيلي فكرتك وأبعتلك عرض سعر واضح من غير أي التزام.",
+      "related": "مشاريع شبيهة",
+      "screens": "صور من المشروع",
+      "platforms": {
+        "Android": "تطبيق أندرويد",
+        "Web": "موقع إنترنت",
+        "Desktop": "برنامج كمبيوتر",
+        "iOS": "تطبيق آيفون"
+      },
+      "about_link": "اعرف أكتر عني",
+      "about_page_title": "مايكل عادل | مبرمج تطبيقات موبايل ومواقع – عن مايكل",
+      "about_page_desc": "مين مايكل عادل؟ مبرمج تطبيقات موبايل ومواقع من المنيا، خريج علوم الحاسب ومعيد بجامعة النهضة، بيعمل منصات تعليمية ومواقع عيادات وأنظمة للشركات في مصر والخليج.",
+      "about_h1": "مايكل عادل — مبرمج تطبيقات موبايل ومواقع",
+      "journey": "المشوار",
+      "what_i_do": "بعمل إيه؟",
+      "find_me": "تلاقيني فين؟"
     }
   },
   "areas": {
@@ -235,52 +281,52 @@
   "services": [
     {
       "en": {
-        "title": "Flutter mobile apps",
-        "body": "Android & iOS from one codebase. Clean Architecture, BLoC, offline-ready and published to the stores for you."
+        "title": "Mobile apps",
+        "body": "An Android and iPhone app in your name — I publish it to the stores and follow up until it's live."
       },
       "ar": {
-        "title": "تطبيقات موبايل Flutter",
-        "body": "أندرويد و iOS بكود واحد. Clean Architecture و BLoC، وبرفعهولك على المتاجر."
+        "title": "تطبيقات موبايل",
+        "body": "تطبيق أندرويد وآيفون باسمك، وبرفعهولك على المتاجر وبتابع لحد ما ينزل للناس."
       }
     },
     {
       "en": {
-        "title": "Platforms for teachers",
-        "body": "App + website + admin panel: courses, videos, exams, codes & payments, student ranking. Your brand, your students."
+        "title": "Learning platforms for teachers",
+        "body": "App + website + dashboard: lessons, exams, access codes, payments and student rankings — your brand."
       },
       "ar": {
         "title": "منصات تعليمية للمدرسين",
-        "body": "تطبيق + موقع + لوحة تحكم: كورسات وفيديوهات وامتحانات وأكواد ودفع وترتيب الطلاب. باسمك وببراندك."
+        "body": "تطبيق + موقع + لوحة تحكم: حصص وامتحانات وأكواد ودفع وترتيب الطلاب، باسمك وببراندك."
       }
     },
     {
       "en": {
         "title": "Websites for clinics & companies",
-        "body": "Fast, SEO-ready websites with online booking, blogs and dashboards — built to show up on Google."
+        "body": "Fast websites with online booking, a blog and a dashboard — built to show up on Google."
       },
       "ar": {
         "title": "مواقع للعيادات والشركات",
-        "body": "مواقع سريعة ومهيأة لمحركات البحث، فيها حجز أونلاين ومدونة ولوحة تحكم — عشان تظهر في جوجل."
+        "body": "مواقع سريعة فيها حجز أونلاين ومدونة ولوحة تحكم، ومعمولة عشان تظهر في جوجل."
       }
     },
     {
       "en": {
-        "title": "Payment integration",
-        "body": "Paymob and other gateways — checkout, callbacks, validation and every edge case handled."
+        "title": "Online payments",
+        "body": "Collect payments from customers or students inside your app or website via Paymob and others."
       },
       "ar": {
-        "title": "ربط بوابات الدفع",
-        "body": "Paymob وغيرها — الدفع والتأكيد والتحقق والتعامل مع كل حالات الخطأ."
+        "title": "الدفع الإلكتروني",
+        "body": "استقبل فلوس عملاءك أو طلابك أونلاين جوه التطبيق أو الموقع عن طريق Paymob وغيرها."
       }
     },
     {
       "en": {
-        "title": "Management systems",
-        "body": "Attendance, accounting, church and network management — with reports exported to Excel."
+        "title": "Custom management systems",
+        "body": "Attendance, accounting, church and network management — with ready-made Excel reports."
       },
       "ar": {
         "title": "أنظمة إدارة مخصصة",
-        "body": "حضور وغياب، محاسبة، إدارة كنائس وشبكات — مع تقارير Excel."
+        "body": "حضور وغياب، حسابات، إدارة كنائس وشبكات — مع تقارير جاهزة على Excel."
       }
     }
   ],
@@ -289,44 +335,52 @@
       "when": "Now",
       "en": {
         "title": "Teaching Assistant",
-        "org": "Faculty of Computer Science, Nahda University"
+        "org": "Faculty of Computer Science, Nahda University",
+        "when": "Now"
       },
       "ar": {
         "title": "معيد",
-        "org": "كلية علوم الحاسب، جامعة النهضة"
+        "org": "كلية علوم الحاسب، جامعة النهضة",
+        "when": "دلوقتي"
       }
     },
     {
       "when": "2024 →",
       "en": {
-        "title": "Flutter YouTuber",
-        "org": "42+ videos · 22K+ views"
+        "title": "Teaching programming on YouTube",
+        "org": "42+ videos · 22K+ views",
+        "when": "Since 2024"
       },
       "ar": {
-        "title": "صانع محتوى Flutter",
-        "org": "+42 فيديو · +22 ألف مشاهدة"
+        "title": "بشرح البرمجة على يوتيوب",
+        "org": "+42 فيديو · +22 ألف مشاهدة",
+        "when": "من 2024"
       }
     },
     {
       "when": "2023 →",
       "en": {
-        "title": "Flutter Developer",
-        "org": "Freelance · Mickode · 18+ apps"
+        "title": "App & website developer",
+        "org": "For clients in Egypt & the Gulf · 18+ projects",
+        "when": "Since 2023"
       },
       "ar": {
-        "title": "مطوّر Flutter",
-        "org": "فريلانس · Mickode · +18 تطبيق"
+        "title": "مبرمج تطبيقات ومواقع",
+        "org": "لعملاء في مصر والخليج · +18 مشروع",
+        "when": "من 2023"
       }
     },
     {
       "when": "2020 – 2024",
       "en": {
         "title": "B.Sc. Computer Science",
-        "org": "Nahda University · GPA 3.73 · 4th"
+        "org": "Nahda University",
+        "when": "2020 – 2024"
       },
       "ar": {
         "title": "بكالوريوس علوم الحاسب",
-        "org": "جامعة النهضة · 3.73 · الرابع"
+        "org": "جامعة النهضة",
+        "when": "2020 – 2024"
       }
     }
   ],

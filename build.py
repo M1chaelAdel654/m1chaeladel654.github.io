@@ -106,9 +106,12 @@ def schema(lang):
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
-def head(lang):
-    t = C["seo"][lang]
-    url = page_url(lang)
+def head(lang, path="", title=None, desc=None, ld=None, og_type="profile"):
+    t = dict(C["seo"][lang])
+    if title: t["title"] = title
+    if desc: t["description"] = desc
+    url = page_url(lang) + path
+    ld = ld if ld is not None else schema(lang)
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(t["title"])}</title>
@@ -118,10 +121,10 @@ def head(lang):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{page_url("en")}">
-<link rel="alternate" hreflang="ar" href="{page_url("ar")}">
-<link rel="alternate" hreflang="x-default" href="{page_url("en")}">
-<meta property="og:type" content="profile">
+<link rel="alternate" hreflang="en" href="{page_url("en")}{path}">
+<link rel="alternate" hreflang="ar" href="{page_url("ar")}{path}">
+<link rel="alternate" hreflang="x-default" href="{page_url("en")}{path}">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(SITE["name"][lang])}">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
@@ -144,19 +147,24 @@ def head(lang):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{A("assets/style.css")}">
 <script>document.documentElement.classList.add("js")</script>
-<script type="application/ld+json">{schema(lang)}</script>'''
+<script type="application/ld+json">{ld}</script>'''
 
 
-def build(lang):
+def home_of(lang):
+    return "/" if lang == "en" else "/ar/"
+
+
+def wa_link(lang):
+    return f"https://wa.me/{SITE['whatsapp']}?text={quote(C['ui'][lang]['wa_text'])}"
+
+
+def header_html(lang, path=""):
     U = C["ui"][lang]
     other = "ar" if lang == "en" else "en"
-    name = SITE["name"][lang]
-    wa = f"https://wa.me/{SITE['whatsapp']}?text={quote(U['wa_text'])}"
-    home = "/" if lang == "en" else "/ar/"
-
-    # ---------- header ----------
-    nav = "".join(f'<a href="#{k}">{e(v)}</a>' for k, v in U["nav"].items())
-    header = f'''
+    name, wa, home = SITE["name"][lang], wa_link(lang), home_of(lang)
+    pre = "" if not path else home
+    nav = "".join(f'<a href="{pre}#{k}">{e(v)}</a>' for k, v in U["nav"].items())
+    return f'''
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="{home}"><span class="brand__mark">M</span><span><b>{e(name)}</b><small>{e(U["footer"].split("·")[-1].strip())}</small></span></a>
@@ -164,11 +172,49 @@ def build(lang):
       <a class="nav__cta btn btn--wa btn--sm" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["nav_cta"])}</a>
     </nav>
     <div class="top__tools">
-      <a class="lang" href="{"/ar/" if lang == "en" else "/"}" hreflang="{other}" lang="{other}">{e(U["switch"])}</a>
+      <a class="lang" href="{home_of(other)}{path}" hreflang="{other}" lang="{other}">{e(U["switch"])}</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>'''
+
+
+def footer_html(lang):
+    U, wa = C["ui"][lang], wa_link(lang)
+    social = "".join(f'<a href="{SITE["links"][k]}" target="_blank" rel="noopener me" aria-label="{k}">{ICONS[k]}</a>' for k in ("linkedin", "github", "youtube") if SITE["links"].get(k))
+    about = f'<a class="foot__link" href="{home_of(lang)}about/">{e(U["about_link"])}</a>'
+    return f'''
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© {date.today().year} · {e(U["footer"])} · {about}</span>
+    <div class="social"><a href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS["wa"]}</a><a href="mailto:{SITE["email"]}" aria-label="Email">{ICONS["mail"]}</a>{social}</div>
+  </div>
+</footer>
+<a class="fab" href="{wa}" target="_blank" rel="noopener" aria-label="{e(U["float_wa"])}">{ICONS["wa"]}<span>{e(U["float_wa"])}</span></a>'''
+
+
+def page(lang, main_html, path="", **kw):
+    return f'''<!DOCTYPE html>
+<html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">
+<head>
+{head(lang, path, **kw)}
+</head>
+<body>
+{header_html(lang, path)}
+<main>
+{main_html}
+</main>
+{footer_html(lang)}
+<script src="{A("assets/app.js")}" defer></script>
+</body>
+</html>'''
+
+
+def build(lang):
+    U = C["ui"][lang]
+    name = SITE["name"][lang]
+    wa = wa_link(lang)
+    home = home_of(lang)
 
     # ---------- hero ----------
     hp = MEDIA.get("el-hawy", {})
@@ -292,9 +338,9 @@ def build(lang):
 <article class="card rv" data-g="{g}" style="--c:{p["color"]}">
   {media}{dl}
   <div class="card__body">
-    <div class="card__top"><span class="card__ic">{tile}</span><div><span class="tag">{e(U["groups"][g])}</span><h3>{e(P["name"])}</h3></div></div>
+    <div class="card__top"><span class="card__ic">{tile}</span><div><span class="tag">{e(U["groups"][g])}</span><h3><a class="card__title" href="{home}work/{p["slug"]}/">{e(P["name"])}</a></h3></div></div>
     <p>{e(P["desc"])}</p>
-    <div class="card__links">{"".join(links)}</div>
+    <div class="card__links">{"".join(links)}<a class="card__more" href="{home}work/{p["slug"]}/">{e(U["details"])}{ICONS["arrow"]}</a></div>
   </div>
 </article>''')
     work = f'''
@@ -332,6 +378,7 @@ def build(lang):
       <h2>{e(U["about_title"])}</h2>
       <p>{e(U["about_body"])}</p>
       <ul class="ticks">{"".join(f"<li>{icon('check')}{e(x)}</li>" for x in U["about_points"])}</ul>
+      <a class="aud__more about__more" href="{home}about/">{e(U["about_link"])}{ICONS["arrow"]}</a>
     </div>
   </div>
 </section>'''
@@ -365,37 +412,132 @@ def build(lang):
   </div>
 </section>'''
 
-    social = "".join(f'<a href="{SITE["links"][k]}" target="_blank" rel="noopener me" aria-label="{k}">{ICONS[k]}</a>' for k in ("linkedin", "github", "youtube") if SITE["links"].get(k))
-    footer = f'''
-<footer class="foot">
-  <div class="wrap foot__in">
-    <span>© {date.today().year} · {e(U["footer"])}</span>
-    <div class="social"><a href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS["wa"]}</a><a href="mailto:{SITE["email"]}" aria-label="Email">{ICONS["mail"]}</a>{social}</div>
-  </div>
-</footer>
-<a class="fab" href="{wa}" target="_blank" rel="noopener" aria-label="{e(U["float_wa"])}">{ICONS["wa"]}<span>{e(U["float_wa"])}</span></a>'''
+    return page(lang, "\n".join([hero, services, tryit, work, process, about, faq, contact]))
 
-    return f'''<!DOCTYPE html>
-<html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}">
-<head>
-{head(lang)}
-</head>
-<body>
-{header}
-<main>
-{hero}
-{services}
-{tryit}
-{work}
-{process}
-{about}
-{faq}
-{contact}
-</main>
-{footer}
-<script src="{A("assets/app.js")}" defer></script>
-</body>
-</html>'''
+
+def has_page(p):
+    M = MEDIA.get(p["slug"], {})
+    return bool(M.get("phone") or M.get("shot"))
+
+
+def features(desc):
+    import re
+    body = desc.split(":", 1)[1] if ":" in desc else desc
+    items = [x.strip(" .،") for x in re.split(r"[,،]| — | – ", body)]
+    items = [x[0].upper() + x[1:] if x and x[0].isascii() else x for x in items if len(x) > 2]
+    return items if len(items) >= 2 else []
+
+
+def crumbs(lang, items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def project_page(lang, p):
+    U, P, M = C["ui"][lang], p[lang], MEDIA.get(p["slug"], {})
+    home, wa = home_of(lang), wa_link(lang)
+    path = f"work/{p['slug']}/"
+    g = GROUP.get(p["cat"], "business")
+    logo = M.get("icon") or M.get("site_icon")
+    tile = f'<img src="{A(logo)}" alt="" width="64" height="64">' if logo else icon(p["icon"])
+    links = []
+    if p["links"].get("play"): links.append(f'<a class="btn" href="{p["links"]["play"]}" target="_blank" rel="noopener">{ICONS["play"]}{e(U["link_play"])}</a>')
+    if p["links"].get("web"): links.append(f'<a class="btn btn--ghost" href="{p["links"]["web"]}" target="_blank" rel="noopener">{ICONS["web"]}{e(U["link_web"])}</a>')
+    feats = features(P["desc"])
+    plats = "، ".join(U["platforms"].get(x, x) for x in p["platforms"]) if lang == "ar" else ", ".join(U["platforms"].get(x, x) for x in p["platforms"])
+    facts = [(U["proj_group"], U["groups"][g]), (U["proj_platforms"], plats)]
+    if p.get("downloads"): facts.append((U["downloads"].capitalize(), p["downloads"] + " · Google Play"))
+    shots = ""
+    if M.get("full") or M.get("shot"):
+        shots += f'<figure class="pj__web"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div><img src="{A(M.get("full") or M["shot"])}" alt="{e(P["name"])} — {e(U["link_web"])}" width="900" height="560" loading="lazy" decoding="async"></div></figure>'
+    if M.get("phone"):
+        shots += '<div class="pj__phones">' + "".join(f'<img src="{A(x)}" alt="{e(P["name"])} — {k + 1}" width="540" height="960" loading="lazy" decoding="async">' for k, x in enumerate(M["phone"])) + "</div>"
+    rel = [q for q in C["projects"] if q is not p and has_page(q) and GROUP.get(q["cat"], "business") == g][:3]
+    rel_html = "".join(f'<a class="rel" href="{home}work/{q["slug"]}/" style="--c:{q["color"]}"><span class="more__ic">{icon(q["icon"])}</span><span><b>{e(q[lang]["name"])}</b><small>{e(U["groups"][g])}</small></span></a>' for q in rel)
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(U["home"])}</a><span>/</span><a href="{home}#work">{e(U["work_crumb"])}</a><span>/</span><span aria-current="page">{e(P["name"])}</span></nav>
+    <div class="pj__head" style="--c:{p["color"]}">
+      <span class="pj__ic">{tile}</span>
+      <div>
+        <span class="tag">{e(U["groups"][g])}</span>
+        <h1>{e(P["name"])}</h1>
+      </div>
+    </div>
+    <p class="pj__lead">{e(P["desc"])}</p>
+    <div class="btns">{"".join(links)}</div>
+    <dl class="pj__facts">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in facts)}</dl>
+    {f'<h2 class="pj__h">{e(U["proj_features"])}</h2><ul class="ticks pj__feats">' + "".join(f"<li>{icon('check')}{e(x)}</li>" for x in feats) + "</ul>" if feats else ""}
+    <h2 class="pj__h">{e(U["screens"])}</h2>
+    <div class="pj__shots">{shots}</div>
+    {f'<h2 class="pj__h">{e(U["related"])}</h2><div class="rels">{rel_html}</div>' if rel_html else ""}
+    <div class="cta pj__cta">
+      <div class="cta__deco" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>{e(U["proj_cta_t"])}</h2>
+      <p>{e(U["proj_cta_l"])}</p>
+      <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a></div>
+    </div>
+  </div>
+</section>'''
+    url = page_url(lang) + path
+    is_app = "Android" in p["platforms"]
+    item = {"@type": "SoftwareApplication" if is_app else "WebSite", "@id": url + "#project",
+            "name": P["name"], "description": P["desc"], "inLanguage": lang,
+            "image": f"{BASE}/{M['phone'][0] if M.get('phone') else M['shot']}",
+            "creator": {"@id": f"{BASE}/#person"}, "author": {"@id": f"{BASE}/#person"},
+            **({"operatingSystem": "Android", "applicationCategory": "EducationalApplication" if p["cat"] == "education" else "BusinessApplication",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}} if is_app else {}),
+            "sameAs": [v for k, v in p["links"].items() if v]}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": P["name"], "inLanguage": lang, "about": {"@id": url + "#project"},
+         "isPartOf": {"@id": f"{BASE}/#website"}, "author": {"@id": f"{BASE}/#person"}},
+        item,
+        {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "url": BASE + "/", "sameAs": [v for v in SITE["links"].values() if v]},
+        crumbs(lang, [(U["home"], page_url(lang)), (U["work_crumb"], page_url(lang) + "#work"), (P["name"], url)])]}, ensure_ascii=False, indent=1)
+    sfx = " | مشروع من أعمال مايكل عادل" if lang == "ar" else " | Project by Michael Adel, app developer"
+    desc = P["desc"] if len(P["desc"]) <= 158 else P["desc"][:155].rsplit(" ", 1)[0] + "…"
+    return page(lang, main, path, title=P["name"] + sfx, desc=desc, ld=ld, og_type="article")
+
+
+def about_page(lang):
+    U, home, wa = C["ui"][lang], home_of(lang), wa_link(lang)
+    path = "about/"
+    steps = "".join(f'<li><span class="when">{e(t[lang]["when"])}</span><h3>{e(t[lang]["title"])}</h3><p>{e(t[lang]["org"])}</p></li>' for t in C["timeline"])
+    svc = "".join(f'<li><h3>{e(s[lang]["title"])}</h3><p>{e(s[lang]["body"])}</p></li>' for s in C["services"])
+    work = "".join(f'<a class="rel" href="{home}work/{q["slug"]}/" style="--c:{q["color"]}"><span class="more__ic">{icon(q["icon"])}</span><span><b>{e(q[lang]["name"])}</b><small>{e(U["groups"][GROUP.get(q["cat"], "business")])}</small></span></a>' for q in C["projects"] if has_page(q))
+    names = {"linkedin": "LinkedIn", "github": "GitHub", "youtube": "YouTube"}
+    social = "".join(f'<a class="btn btn--ghost btn--sm" href="{v}" target="_blank" rel="noopener me">{ICONS[k]}{names[k]}</a>' for k, v in SITE["links"].items() if v)
+    main = f'''
+<section class="sec pj ab">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(U["home"])}</a><span>/</span><span aria-current="page">{e(U["about_title"])}</span></nav>
+    <div class="ab__top">
+      <img class="about__pic" src="{A("assets/michael-adel.webp")}" alt="{e(U["photo_alt"])}" width="640" height="800">
+      <div>
+        <h1>{e(U["about_h1"])}</h1>
+        <p class="pj__lead">{e(U["about_body"])}</p>
+        <ul class="ticks">{"".join(f"<li>{icon('check')}{e(x)}</li>" for x in U["about_points"])}</ul>
+        <div class="btns"><a class="btn btn--wa" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["cta_primary"])}</a><a class="btn btn--ghost" href="{home}#work">{e(U["cta_secondary"])}{ICONS["arrow"]}</a></div>
+      </div>
+    </div>
+    <h2 class="pj__h">{e(U["journey"])}</h2>
+    <ol class="tl">{steps}</ol>
+    <h2 class="pj__h">{e(U["what_i_do"])}</h2>
+    <ul class="ab__svc">{svc}</ul>
+    <h2 class="pj__h">{e(U["work_title"])}</h2>
+    <div class="rels">{work}</div>
+    <h2 class="pj__h">{e(U["find_me"])}</h2>
+    <div class="btns ab__social"><a class="btn btn--ghost btn--sm" href="mailto:{SITE["email"]}">{ICONS["mail"]}{e(SITE["email"])}</a>{social}</div>
+  </div>
+</section>'''
+    url = page_url(lang) + path
+    person = json.loads(schema(lang))["@graph"][0]
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "@id": url, "url": url, "name": U["about_page_title"], "inLanguage": lang,
+         "mainEntity": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": f"{BASE}/#website"}},
+        person, crumbs(lang, [(U["home"], page_url(lang)), (U["about_title"], url)])]}, ensure_ascii=False, indent=1)
+    return page(lang, main, path, title=U["about_page_title"], desc=U["about_page_desc"], ld=ld)
 
 
 def llms():
@@ -411,6 +553,8 @@ def llms():
         link = p["links"].get("web") or p["links"].get("play") or ""
         dl = f" ({p['downloads']} downloads)" if p.get("downloads") else ""
         out.append(f"- {p['en']['name']}{dl}: {p['en']['desc']}" + (f" {link}" if link else ""))
+    out += ["", "## Pages", f"- About: {page_url('en')}about/ ({page_url('ar')}about/)"]
+    out += [f"- {p['en']['name']}: {page_url('en')}work/{p['slug']}/" for p in C["projects"] if has_page(p)]
     out += ["", "## About", U["about_body"], "",
             "## Areas served", ", ".join(C["areas"]["en"]) + " (works online).", "",
             "## Contact",
@@ -433,9 +577,20 @@ def main():
     (DIST / "ar").mkdir()
     (DIST / "ar" / "index.html").write_text(build("ar"), encoding="utf-8")
 
+    paths = ["", "about/"] + [f"work/{p['slug']}/" for p in C["projects"] if has_page(p)]
+    for lang in ("en", "ar"):
+        base = DIST if lang == "en" else DIST / "ar"
+        (base / "about").mkdir(parents=True)
+        (base / "about" / "index.html").write_text(about_page(lang), encoding="utf-8")
+        for p in C["projects"]:
+            if has_page(p):
+                d = base / "work" / p["slug"]; d.mkdir(parents=True)
+                (d / "index.html").write_text(project_page(lang, p), encoding="utf-8")
+
     today = date.today().isoformat()
-    alt = f'<xhtml:link rel="alternate" hreflang="en" href="{page_url("en")}"/><xhtml:link rel="alternate" hreflang="ar" href="{page_url("ar")}"/>'
-    urls = "".join(f'<url><loc>{page_url(l)}</loc><lastmod>{today}</lastmod>{alt}</url>' for l in ("en", "ar"))
+    def alt(x):
+        return f'<xhtml:link rel="alternate" hreflang="en" href="{page_url("en")}{x}"/><xhtml:link rel="alternate" hreflang="ar" href="{page_url("ar")}{x}"/>'
+    urls = "".join(f'<url><loc>{page_url(l)}{x}</loc><lastmod>{today}</lastmod>{alt(x)}</url>' for x in paths for l in ("en", "ar"))
     (DIST / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n',
         encoding="utf-8")
