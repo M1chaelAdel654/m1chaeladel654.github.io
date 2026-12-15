@@ -703,7 +703,7 @@
   "date": "2026-12-13",
   "icon": "bolt",
   "color": "#6d4aff",
-  "title": "Clean Architecture و BLoC في Flutter — الهيكل اللي بستخدمه في المشاريع الحقيقية",
+  "title": "Clean Architecture و BLoC في Flutter",
   "desc": "تقسيم الفولدرات حسب الميزة، والطبقات، وطريقة استخدام BLoC اللي بمشي عليها في تطبيقات Flutter الحقيقية — وليه بتخلي التطبيق سهل يتعدل بعد الإطلاق.",
   "minutes": 4,
   "body": [
@@ -1042,7 +1042,7 @@
   "date": "2026-12-15",
   "icon": "chat",
   "color": "#e0457b",
-  "title": "إشعارات Firebase في Flutter بـ FCM HTTP v1 — من الإعداد للإرسال",
+  "title": "إشعارات Firebase في Flutter بـ FCM HTTP v1",
   "desc": "إزاي تاخد إذن الإشعارات وتجيب الـ token، وإزاي تبعت إشعار بـ FCM HTTP v1 بحساب خدمة — ومكان الكود ده الصح في المشروع الحقيقي.",
   "minutes": 5,
   "video": {
@@ -1141,8 +1141,8 @@
   "date": "2026-12-15",
   "icon": "check",
   "color": "#1f6feb",
-  "title": "تسجيل الدخول بجوجل في Flutter مع Firebase — وحل خطأ ApiException: 10",
-  "desc": "إعداد Google Sign-In مع Firebase Authentication: بصمة SHA-1، تفعيل المزوّد، والكود بنسخة google_sign_in الجديدة — وليه بيشتغل في الديباج ويقف بعد الرفع.",
+  "title": "تسجيل الدخول بجوجل في Flutter مع Firebase",
+  "desc": "إعداد Google Sign-In مع Firebase: بصمة SHA-1، الكود بنسخة google_sign_in الجديدة، وحل خطأ ApiException: 10 اللي بيظهر بعد الرفع على جوجل بلاي.",
   "minutes": 5,
   "video": {
    "id": "JB8ibvk5rts",
@@ -1236,8 +1236,8 @@
   "date": "2026-12-15",
   "icon": "server",
   "color": "#6d4aff",
-  "title": "حل خطأ Execution failed for task ':app:compileDebugKotlin' في Flutter",
-  "desc": "الخطأ ده غالبًا معناه إن نسخة Kotlin في مشروعك أقدم من اللي مكتبة محتاجاها. إزاي تعرف ده وتغيّر النسخة في دقيقة.",
+  "title": "حل خطأ compileDebugKotlin في Flutter",
+  "desc": "لما Flutter يقولك Execution failed for task compileDebugKotlin، غالبًا نسخة Kotlin في مشروعك أقدم من اللي مكتبة محتاجاها. إزاي تغيّرها في دقيقة.",
   "minutes": 2,
   "video": {
    "id": "a9JrFVNbZZ0",

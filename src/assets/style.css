@@ -577,3 +577,6 @@ details p { padding: 0 22px 22px; color: var(--muted); }
 .art__vid figcaption { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 14px; }
 .art__vid figcaption svg { width: 20px; height: 20px; color: #e62117; flex: none; }
 .art__vid figcaption a { color: var(--pri); }
+
+/* long technical words (error names, package names) must wrap on small phones */
+h1, h2, h3, .art__body p, .art__body li, .crumbs, .post h3 { overflow-wrap: break-word; }

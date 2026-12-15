@@ -721,6 +721,27 @@ def cta_box(lang, wa, title=None, lead=None):
     </div>'''
 
 
+def not_found_page():
+    """Bilingual 404: GitHub Pages serves /404.html for any missing path."""
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <h1>Page not found<br><span lang="ar" dir="rtl">الصفحة مش موجودة</span></h1>
+    <p class="pj__lead">The link may be old or mistyped.<br><span lang="ar" dir="rtl">ممكن اللينك قديم أو فيه غلطة.</span></p>
+    <div class="btns">
+      <a class="btn btn--lg" href="/">Home</a>
+      <a class="btn btn--ghost btn--lg" href="/ar/" lang="ar">الصفحة الرئيسية</a>
+      <a class="btn btn--ghost btn--lg" href="/services/">Services</a>
+      <a class="btn btn--ghost btn--lg" href="/ar/blog/" lang="ar">المقالات</a>
+    </div>
+  </div>
+</section>'''
+    html = page("en", main, "404/", single=True, title="Page not found | Michael Adel", desc="This page does not exist. Go to the home page, services or articles.")
+    html = html.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
+    import re
+    return re.sub(r'<link rel="canonical"[^>]*>\n?', "", html)
+
+
 def services_index(lang):
     U, L = C["ui"][lang], LAND["ui"][lang]
     home, path = home_of(lang), "services/"
@@ -871,6 +892,7 @@ def main():
     (DIST / "index.html").write_text(build("en"), encoding="utf-8")
     (DIST / "ar").mkdir()
     (DIST / "ar" / "index.html").write_text(build("ar"), encoding="utf-8")
+    (DIST / "404.html").write_text(not_found_page(), encoding="utf-8")
 
     paths = ["", "about/"] + [f"work/{p['slug']}/" for p in C["projects"] if has_page(p)]
     if LAND["services"]:
