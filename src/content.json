@@ -137,7 +137,8 @@
       "about_h1": "Michael Adel — Mobile App & Website Developer",
       "journey": "Journey",
       "what_i_do": "What I do",
-      "find_me": "Find me online"
+      "find_me": "Find me online",
+      "try_wa_noname": "Hi Michael, I tried the app preview on your site. My business type: {type}. I'd like to know more"
     },
     "ar": {
       "nav": {
@@ -261,7 +262,8 @@
       "art_faq": "أسئلة شائعة",
       "art_cta_t": "عندك سؤال عن مشروعك؟",
       "art_cta_l": "ابعتلي على واتساب وهرد عليك بإجابة واضحة.",
-      "by": "بقلم"
+      "by": "بقلم",
+      "try_wa_noname": "أهلاً مايكل، جربت شكل التطبيق على موقعك. نوع شغلي: {type}، وعايز أعرف التفاصيل"
     }
   },
   "areas": {
@@ -1064,7 +1066,8 @@
             "الامتحانات",
             "الدرجات",
             "الاشتراك"
-          ]
+          ],
+          "name": "مستر أحمد للفيزياء"
         },
         "en": {
           "hi": "Hi, champ 👋",
@@ -1076,7 +1079,8 @@
             "Exams",
             "Grades",
             "Subscription"
-          ]
+          ],
+          "name": "Mr. Ahmed Physics"
         }
       },
       "clinics": {
@@ -1091,7 +1095,8 @@
             "استشارة",
             "مواعيدي",
             "نصايح طبية"
-          ]
+          ],
+          "name": "عيادة د. سارة للأسنان"
         },
         "en": {
           "hi": "Welcome 🌿",
@@ -1103,7 +1108,8 @@
             "Consult",
             "My visits",
             "Health tips"
-          ]
+          ],
+          "name": "Dr. Sara Dental Clinic"
         }
       },
       "business": {
@@ -1118,7 +1124,8 @@
             "الفواتير",
             "التقارير",
             "المخزن"
-          ]
+          ],
+          "name": "معرض النور للأجهزة"
         },
         "en": {
           "hi": "Good morning ☀️",
@@ -1130,9 +1137,26 @@
             "Invoices",
             "Reports",
             "Stock"
-          ]
+          ],
+          "name": "Al Nour Electronics"
         }
       }
+    },
+    "color_names": {
+      "en": [
+        "Teal",
+        "Purple",
+        "Pink",
+        "Orange",
+        "Blue"
+      ],
+      "ar": [
+        "أخضر زيتي",
+        "بنفسجي",
+        "وردي",
+        "برتقالي",
+        "أزرق"
+      ]
     }
   }
 }

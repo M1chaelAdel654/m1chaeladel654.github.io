@@ -291,26 +291,29 @@ def build(lang):
     tdef = T["types"]["teachers"][lang]
     tdata = {k: v[lang] for k, v in T["types"].items()}
     ttypes = "".join(f'<button type="button" class="seg" data-type="{k}" aria-pressed="{str(k == "teachers").lower()}">{icon(v["icon"])}{e(U["groups"][k])}</button>' for k, v in T["types"].items())
-    tcols = "".join(f'<button type="button" class="sw" data-color="{c}" style="--sw:{c}" aria-label="{c}" aria-pressed="{str(i == 0).lower()}"></button>' for i, c in enumerate(T["colors"]))
+    cnames = T.get("color_names", {}).get(lang, T["colors"])
+    tcols = "".join(f'<button type="button" class="sw" data-color="{c}" style="--sw:{c}" aria-label="{e(cnames[i])}" title="{e(cnames[i])}" aria-pressed="{str(i == 0).lower()}"></button>' for i, c in enumerate(T["colors"]))
     tiles = "".join(f'<span class="mk__tile"><i></i>{e(x)}</span>' for x in tdef["tiles"])
     tryit = f'''
 <section class="sec try" id="try">
   <div class="wrap try__grid">
-    <div class="try__form rv">
+    <div class="try__head rv">
       <p class="kick">{e(U["try_kicker"])}</p>
       <h2>{e(U["try_title"])}</h2>
       <p class="try__lead">{e(U["try_lead"])}</p>
+    </div>
+    <div class="try__form rv">
       <label class="fld"><span>{e(U["try_name"])}</span><input id="tryName" type="text" maxlength="32" placeholder="{e(U["try_name_ph"])}" autocomplete="organization"></label>
       <div class="fld"><span>{e(U["try_type"])}</span><div class="segs" role="group">{ttypes}</div></div>
       <div class="fld"><span>{e(U["try_color"])}</span><div class="sws" role="group">{tcols}</div></div>
-      <a class="btn btn--wa" id="tryCta" href="{wa}" target="_blank" rel="noopener" data-msg="{e(U["try_wa"])}" data-num="{SITE["whatsapp"]}">{ICONS["wa"]}{e(U["try_cta"])}</a>
+      <a class="btn btn--wa" id="tryCta" href="{wa}" target="_blank" rel="noopener" data-msg="{e(U["try_wa"])}" data-msg0="{e(U.get("try_wa_noname", U["try_wa"]))}" data-num="{SITE["whatsapp"]}">{ICONS["wa"]}{e(U["try_cta"])}</a>
       <p class="try__note">{e(U["try_note"])}</p>
     </div>
     <div class="try__stage" aria-live="polite">
-      <div class="mk" id="mock" style="--mc:{T["colors"][0]}" data-types="{e(json.dumps(tdata, ensure_ascii=False))}" data-default="{e(U["try_default"])}" data-groups="{e(json.dumps(U["groups"], ensure_ascii=False))}">
+      <div class="mk" id="mock" style="--mc:{T["colors"][0]}" data-types="{e(json.dumps(tdata, ensure_ascii=False))}" data-default="{e(tdef.get("name", U["try_default"]))}" data-groups="{e(json.dumps(U["groups"], ensure_ascii=False))}">
         <div class="mk__notch"></div>
         <div class="mk__screen">
-          <div class="mk__head"><span class="mk__logo" id="mkLogo">{e(U["try_default"][:1])}</span><div><small id="mkHi">{e(tdef["hi"])}</small><b id="mkName">{e(U["try_default"])}</b></div></div>
+          <div class="mk__head"><span class="mk__logo" id="mkLogo">{e(mk_initial(tdef.get("name", U["try_default"])))}</span><div><small id="mkHi">{e(tdef["hi"])}</small><b id="mkName">{e(tdef.get("name", U["try_default"]))}</b></div></div>
           <div class="mk__card"><small id="mkCard">{e(tdef["card"])}</small><strong id="mkVal">{e(tdef["value"])}</strong><div class="mk__bar"><i id="mkBar" style="width:{tdef["bar"]}%"></i></div></div>
           <div class="mk__tiles" id="mkTiles">{tiles}</div>
           <div class="mk__nav"><i class="on"></i><i></i><i></i><i></i></div>
@@ -719,6 +722,14 @@ def cta_box(lang, wa, title=None, lead=None):
       <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a>
       <a class="btn btn--light btn--lg" href="mailto:{SITE["email"]}">{ICONS["mail"]}{e(U["contact_email"])}</a></div>
     </div>'''
+
+
+def mk_initial(n):
+    """Same rule as app.js: skip titles (Mr., Dr., مستر, عيادة ...) and a leading ال."""
+    import re
+    words = [w for w in n.split() if not re.fullmatch(r"(mr|mrs|ms|dr|eng|مستر|مس|د|دكتور|م|أ|عيادة|معرض|شركة|مكتب|صيدلية)[./]?", w, re.I)]
+    w = re.sub(r"^ال(?=..)", "", words[0] if words else n)
+    return w[:1] or "★"
 
 
 def not_found_page():

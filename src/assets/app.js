@@ -74,24 +74,33 @@
     const types = JSON.parse(mk.dataset.types), groups = JSON.parse(mk.dataset.groups);
     const input = $("#tryName"), cta = $("#tryCta"), sec = $("#try");
     let type = "teachers";
-    const name = () => input.value.trim() || mk.dataset.default;
+    const typed = () => input.value.trim();
+    const name = () => typed() || types[type].name || mk.dataset.default;
+    // logo letter: skip titles like "Mr.", "Dr.", "مستر", "عيادة" so the initial is the actual name
+    const initial = (n) => {
+      const words = n.split(/\s+/).filter((w) => !/^(mr|mrs|ms|dr|eng|مستر|مس|د|دكتور|م|أ|عيادة|معرض|شركة|مكتب|صيدلية)[.\/]?$/i.test(w));
+      const w = (words[0] || n).replace(/^ال(?=..)/, ""); // "الشفاء" → ش
+      return [...w][0] || "★";
+    };
     const render = (full) => {
       const n = name();
       $("#mkName").textContent = n;
-      $("#mkLogo").textContent = [...n.replace(/^(mr\.?|dr\.?|مستر|د\.|أ\/)\s*/i, "")][0] || "★";
+      $("#mkLogo").textContent = initial(n);
       if (full) {
         const t = types[type];
         $("#mkHi").textContent = t.hi; $("#mkCard").textContent = t.card; $("#mkVal").textContent = t.value;
         $("#mkBar").style.width = t.bar + "%";
         $("#mkTiles").innerHTML = t.tiles.map((x) => `<span class="mk__tile"><i></i>${x.replace(/[<&]/g, "")}</span>`).join("");
       }
-      const msg = cta.dataset.msg.replace("{name}", n).replace("{type}", groups[type]);
+      const msg = (typed() ? cta.dataset.msg : cta.dataset.msg0).replace("{name}", typed()).replace("{type}", groups[type]);
       cta.href = `https://wa.me/${cta.dataset.num}?text=${encodeURIComponent(msg)}`;
     };
     input.addEventListener("input", () => render(false));
     $$(".seg").forEach((b) => b.addEventListener("click", () => {
       $$(".seg").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      type = b.dataset.type; render(true);
+      type = b.dataset.type;
+      if (types[type].name) input.placeholder = (document.documentElement.lang === "ar" ? "مثلاً: " : "e.g. ") + types[type].name;
+      render(true);
     }));
     $$(".sw").forEach((b) => b.addEventListener("click", () => {
       $$(".sw").forEach((x) => x.setAttribute("aria-pressed", x === b));

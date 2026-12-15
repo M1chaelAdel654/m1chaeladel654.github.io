@@ -326,12 +326,16 @@ details p { padding: 0 22px 22px; color: var(--muted); }
 .aud .ticks svg, .aud__more { color: var(--ac); }
 
 /* ---------- try your app ---------- */
-.try { background: #14202b; color: #fff; position: relative; overflow: hidden; }
+.try { background: #14202b; color: #fff; position: relative; overflow: hidden; padding-block: 64px; }
 .try::before { content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--mc, #0e6e66) 55%, transparent), transparent 65%); top: -160px; inset-inline-end: -160px; opacity: .55; transition: background .5s; }
-.try__grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.try__grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-areas: "head stage" "form stage"; column-gap: 56px; align-items: center; }
+.try__head { grid-area: head; align-self: end; }
+.try__form { grid-area: form; align-self: start; }
+.try__stage { grid-area: stage; }
 .kick { display: inline-block; font-weight: 700; font-size: 14px; color: #ffd28a; background: rgba(255, 210, 138, .12); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
 .try h2 { font-size: clamp(28px, 3.4vw, 40px); }
 .try__lead { color: rgba(255, 255, 255, .72); font-size: 17.5px; margin: 12px 0 28px; max-width: 520px; }
+.try__head .try__lead { margin-bottom: 24px; }
 .fld { display: block; margin-bottom: 20px; }
 .fld > span { display: block; font-weight: 600; font-size: 14.5px; color: rgba(255, 255, 255, .8); margin-bottom: 8px; }
 .fld input { width: 100%; max-width: 440px; height: 52px; padding: 0 18px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); color: #fff; font: 500 17px var(--font); }
@@ -350,7 +354,7 @@ details p { padding: 0 22px 22px; color: var(--muted); }
 .try__note { color: rgba(255, 255, 255, .5); font-size: 13.5px; margin-top: 14px; }
 
 .try__stage { position: relative; display: grid; place-items: center; padding: 20px 0; }
-.mk { --mc: #0e6e66; position: relative; width: 290px; aspect-ratio: 9 / 19; border-radius: 44px; background: #0b1117; padding: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), inset 0 0 0 2px #2a3644; transform: rotate(-4deg); transition: transform .4s; }
+.mk { --mc: #0e6e66; position: relative; width: clamp(220px, calc((100vh - 240px) * 9 / 19), 280px); aspect-ratio: 9 / 19; border-radius: 44px; background: #0b1117; padding: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), inset 0 0 0 2px #2a3644; transform: rotate(-4deg); transition: transform .4s; }
 [dir="rtl"] .mk { transform: rotate(4deg); }
 .mk:hover { transform: rotate(0); }
 .mk__notch { position: absolute; top: 20px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 12px; background: #0b1117; z-index: 2; }
@@ -408,12 +412,29 @@ details p { padding: 0 22px 22px; color: var(--muted); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1020px) {
-  .try__grid { grid-template-columns: 1fr; gap: 40px; }
-  .try__stage { order: -1; }
+  /* title, then the phone, then the controls: the phone stays in view while you type and pick */
+  .try__grid { grid-template-columns: 1fr; grid-template-areas: "head" "stage" "form"; }
+  .try__head { text-align: center; }
+  .try__head .try__lead { margin-inline: auto; margin-bottom: 8px; }
+  .try__stage { padding: 0 0 14px; }
+  .try__form { max-width: 520px; width: 100%; margin-inline: auto; }
 }
 @media (max-width: 640px) {
   .clients { flex-direction: column; align-items: stretch; gap: 14px; }
-  .mk { width: 250px; }
+  .mk { width: 180px; border-radius: 32px; padding: 8px; }
+  .mk__notch { top: 15px; width: 64px; height: 17px; margin-left: -32px; }
+  .mk__screen { border-radius: 26px; padding: 40px 11px 11px; gap: 10px; }
+  .mk__screen::before { height: 112px; }
+  .mk__logo { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; }
+  .mk__head b { font-size: 14px; max-width: 120px; }
+  .mk__head small { font-size: 11px; }
+  .mk__card { padding: 10px 12px; border-radius: 14px; }
+  .mk__card strong { font-size: 13.5px; margin-bottom: 7px; }
+  .mk__tiles { gap: 7px; }
+  .mk__tile { padding: 10px 9px; font-size: 12px; gap: 7px; border-radius: 13px; }
+  .mk__tile i { width: 24px; height: 24px; }
+  .mk__tile i::after { inset: 7px; }
+  .mk__nav { padding: 10px; border-radius: 14px; }
   .blobs i { filter: blur(50px); opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) {
