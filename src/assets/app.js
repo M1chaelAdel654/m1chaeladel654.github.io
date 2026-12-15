@@ -99,4 +99,17 @@
     }));
     render(false);
   }
+
+  /* ---------- article video: load the YouTube player only on click ---------- */
+  $$(".vid[data-yt]").forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.title = a.getAttribute("aria-label") || "YouTube";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    const box = Object.assign(document.createElement("div"), { className: "vid" });
+    box.appendChild(f);
+    a.replaceWith(box);
+  }));
 })();

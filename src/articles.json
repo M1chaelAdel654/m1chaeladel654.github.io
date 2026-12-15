@@ -808,5 +808,498 @@
     "فولدرات حسب الميزة، تلات طبقات والاعتماد لجوه، الأخطاء كقيم، وحالات واضحة. مفيش حاجة معقدة — بس ثبات. والثبات ده هو اللي بيخليني أسلم التطبيق للعميل وأفضل أضيف مميزات لسنين."
    ]
   ]
+ },
+ {
+  "slug": "publish-flutter-app-google-play",
+  "date": "2026-12-15",
+  "icon": "devices",
+  "color": "#1fa855",
+  "title": "إزاي ترفع تطبيق Flutter على جوجل بلاي — خطوة بخطوة",
+  "desc": "من حساب المطور لحد ما التطبيق يبقى على المتجر: التوقيع، ملف الـ AAB، صفحة التطبيق، الاختبار المغلق بـ 12 مختبِر، وإزاي ترفع تحديث بعد كده.",
+  "minutes": 7,
+  "video": {
+   "id": "Gyq0eds9rD4",
+   "title": "How To Publish Flutter App To The Google Play Console | عربي",
+   "date": "2024-08-21T12:43:01-07:00",
+   "duration": "PT17M15S"
+  },
+  "body": [
+   [
+    "p",
+    "ده أكتر فيديو اتشاف على قناتي، وده طبيعي: كتير بيخلّص التطبيق وبعدين يقف قدام Google Play Console مش عارف يبدأ منين. هنا الخطوات بالترتيب اللي بمشي بيه مع كل تطبيق برفعه لعميل."
+   ],
+   [
+    "h2",
+    "1. حساب المطور"
+   ],
+   [
+    "p",
+    "هتعمل حساب على Google Play Console وتدفع رسوم مرة واحدة (25 دولار). جوجل بقت بتطلب توثيق الهوية، فجهّز بطاقتك أو جواز السفر. لو التطبيق لشركة، الأفضل تعمل حساب منظمة (Organization) باسم الشركة؛ ده بيحتاج رقم D-U-N-S بس بيعفيك من شرط الاختبار المغلق اللي تحت."
+   ],
+   [
+    "h2",
+    "2. مفتاح التوقيع (Upload key)"
+   ],
+   [
+    "p",
+    "كل نسخة بترفعها لازم تبقى موقّعة بنفس المفتاح. اعمل المفتاح مرة واحدة واحفظه في مكان آمن — لو ضاع هتحتاج تطلب من جوجل تغيّره:"
+   ],
+   [
+    "code",
+    "keytool -genkey -v -keystore ~/upload-keystore.jks \\\n  -keyalg RSA -keysize 2048 -validity 10000 -alias upload"
+   ],
+   [
+    "p",
+    "بعدين اعمل ملف android/key.properties (وضيفه في .gitignore عشان مايترفعش على GitHub):"
+   ],
+   [
+    "code",
+    "storePassword=كلمة_سر_المخزن\nkeyPassword=كلمة_سر_المفتاح\nkeyAlias=upload\nstoreFile=C:\\\\Users\\\\you\\\\upload-keystore.jks"
+   ],
+   [
+    "h2",
+    "3. ربط التوقيع في Gradle"
+   ],
+   [
+    "p",
+    "المشاريع الجديدة بتستخدم android/app/build.gradle.kts. ضيف ده فوق وجوه android { }:"
+   ],
+   [
+    "code",
+    "import java.util.Properties\nimport java.io.FileInputStream\n\nval keystoreProperties = Properties()\nval keystorePropertiesFile = rootProject.file(\"key.properties\")\nif (keystorePropertiesFile.exists()) {\n    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n}\n\nandroid {\n    signingConfigs {\n        create(\"release\") {\n            keyAlias = keystoreProperties[\"keyAlias\"] as String\n            keyPassword = keystoreProperties[\"keyPassword\"] as String\n            storeFile = keystoreProperties[\"storeFile\"]?.let { file(it) }\n            storePassword = keystoreProperties[\"storePassword\"] as String\n        }\n    }\n    buildTypes {\n        release {\n            signingConfig = signingConfigs.getByName(\"release\")\n        }\n    }\n}"
+   ],
+   [
+    "tip",
+    "قبل ما تبني، اتأكد إن الـ applicationId مش com.example.something — جوجل بترفضه، ومش هتقدر تغيّره بعد أول رفع."
+   ],
+   [
+    "h2",
+    "4. بناء ملف الـ AAB"
+   ],
+   [
+    "code",
+    "flutter build appbundle"
+   ],
+   [
+    "p",
+    "الملف هيطلع في build/app/outputs/bundle/release/app-release.aab. جوجل بقت بتقبل AAB بس، مش APK."
+   ],
+   [
+    "h2",
+    "5. صفحة التطبيق والسياسات"
+   ],
+   [
+    "p",
+    "قبل ما تقدر ترفع للناس، الكونسول هيطلب منك تكمّل كذا حاجة:"
+   ],
+   [
+    "ul",
+    [
+     "اسم التطبيق، وصف قصير ووصف كامل، أيقونة 512×512، صورة Feature graphic، وسكرينات من التطبيق.",
+     "رابط سياسة الخصوصية (Privacy policy) — لازم يبقى صفحة شغالة على الإنترنت.",
+     "تقييم المحتوى (Content rating)، والفئة العمرية المستهدفة.",
+     "استمارة Data safety: إيه البيانات اللي التطبيق بيجمعها وليه.",
+     "لو التطبيق فيه تسجيل دخول، اديهم حساب تجريبي عشان المراجعة."
+    ]
+   ],
+   [
+    "h2",
+    "6. الاختبار المغلق (للحسابات الشخصية)"
+   ],
+   [
+    "p",
+    "لو حسابك شخصي واتعمل بعد نوفمبر 2023، جوجل مش هتسمحلك تنشر للكل على طول: لازم تعمل Closed testing وفيه 12 مختبِر على الأقل مشتركين في الاختبار 14 يوم متواصلين. بعدها بتقدّم طلب Production access وتجاوب على أسئلة عن الاختبار. خطط للأسبوعين دول في ميعاد التسليم."
+   ],
+   [
+    "h2",
+    "7. رفع تحديث بعد كده"
+   ],
+   [
+    "p",
+    "كل تحديث لازم يبقى رقم البناء فيه أكبر من اللي قبله. ده بيتحدد من pubspec.yaml: الجزء اللي بعد + هو الـ versionCode."
+   ],
+   [
+    "code",
+    "version: 1.0.1+2   # كان 1.0.0+1"
+   ],
+   [
+    "p",
+    "بعدين flutter build appbundle تاني، وارفع الملف في Release جديد. شرحت الجزء ده لوحده في [فيديو تحديث التطبيق على جوجل بلاي](https://www.youtube.com/watch?v=aWBVjnO-tE4)."
+   ]
+  ],
+  "faq": [
+   [
+    "المراجعة بتاخد وقت قد إيه؟",
+    "أول مراجعة لتطبيق جديد ممكن تاخد من يوم لأسبوع تقريبًا، والتحديثات بعد كده غالبًا أسرع. ده غير مدة الاختبار المغلق (14 يوم) لو حسابك شخصي."
+   ],
+   [
+    "لو ضاع ملف الـ keystore أعمل إيه؟",
+    "لو مفعّل Play App Signing (وده الافتراضي)، المفتاح اللي ضاع هو مفتاح الرفع بس. تقدر تطلب من الكونسول Reset للـ upload key وتعمل مفتاح جديد. عشان كده احفظ نسخة منه برة جهازك."
+   ]
+  ]
+ },
+ {
+  "slug": "force-update-flutter-app",
+  "date": "2026-12-15",
+  "icon": "bolt",
+  "color": "#e8890c",
+  "title": "إزاي تجبر المستخدمين يحدّثوا تطبيق Flutter من المتجر",
+  "desc": "تحديث إجباري أو اختياري بمكتبة upgrader: رسالة بتظهر لما يبقى فيه نسخة أحدث على جوجل بلاي أو آب ستور، وتقدر تمنع استخدام النسخ القديمة.",
+  "minutes": 4,
+  "video": {
+   "id": "exu6efioomQ",
+   "title": "Force Users to Update Your flutter App from the Store | عربي",
+   "date": "2024-12-18T03:50:00-08:00",
+   "duration": "PT6M39S"
+  },
+  "body": [
+   [
+    "p",
+    "غيّرت الـ API، أو صلّحت مشكلة في الدفع، والناس لسه شغالة على نسخة من ست شهور؟ هنا بتحتاج التحديث الإجباري: التطبيق نفسه يقول للمستخدم إن فيه نسخة جديدة، ويمنعه يكمّل لحد ما يحدّث."
+   ],
+   [
+    "h2",
+    "الفكرة"
+   ],
+   [
+    "p",
+    "مكتبة upgrader بتشوف رقم النسخة المنشورة على المتجر وتقارنه بالنسخة المتسطبة. لو المتجر عنده أحدث، بتظهر رسالة. وانت بتحدد: الرسالة فيها زرار \"بعدين\" ولا لأ."
+   ],
+   [
+    "code",
+    "flutter pub add upgrader"
+   ],
+   [
+    "h2",
+    "تحديث اختياري"
+   ],
+   [
+    "p",
+    "أبسط شكل: لف الصفحة الرئيسية بـ UpgradeAlert، والمستخدم يقدر يأجّل."
+   ],
+   [
+    "code",
+    "MaterialApp(\n  home: UpgradeAlert(\n    child: const HomePage(),\n  ),\n);"
+   ],
+   [
+    "h2",
+    "تحديث إجباري"
+   ],
+   [
+    "p",
+    "شيل زرار التجاهل وزرار \"بعدين\"، وامنع قفل الرسالة بالضغط برّاها:"
+   ],
+   [
+    "code",
+    "UpgradeAlert(\n  showIgnore: false,\n  showLater: false,\n  barrierDismissible: false,\n  upgrader: Upgrader(\n    minAppVersion: '2.0.0',\n  ),\n  child: const HomePage(),\n);"
+   ],
+   [
+    "p",
+    "minAppVersion معناها: أي نسخة أقل من 2.0.0 لازم تحدّث. النسخ اللي فوقها هتشوف رسالة عادية لما يبقى فيه تحديث."
+   ],
+   [
+    "h2",
+    "تغيير الحد الأدنى من غير ما ترفع نسخة"
+   ],
+   [
+    "p",
+    "بدل ما تكتب minAppVersion في الكود، تقدر تحطه في وصف التطبيق على المتجر، والمكتبة بتقراه من هناك:"
+   ],
+   [
+    "code",
+    "[Minimum supported app version: 2.0.0]"
+   ],
+   [
+    "p",
+    "كده لو اكتشفت مشكلة كبيرة في نسخة قديمة، تعدّل الوصف بس والناس كلها تتجبر تحدّث."
+   ],
+   [
+    "tip",
+    "الرسالة مش هتظهر وانت بتجرّب لو التطبيق مش منشور بنفس الـ package name. للتجربة استخدم Upgrader(debugDisplayAlways: true) وامسحها قبل الرفع."
+   ],
+   [
+    "h2",
+    "بديل أندرويد فقط"
+   ],
+   [
+    "p",
+    "لو عايز شاشة التحديث بتاعة جوجل نفسها (In-app update) بدل رسالة من عندك، فيه مكتبة in_app_update. بس دي أندرويد بس، وupgrader بتغطي iOS وأندرويد بنفس الكود."
+   ]
+  ],
+  "faq": [
+   [
+    "التحديث الإجباري بيضايق المستخدمين؟",
+    "لو استخدمته في كل تحديث، أيوه. استخدمه بس لما النسخة القديمة فعلًا مش هتشتغل صح (تغيير في الـ API أو الدفع أو مشكلة أمنية)، وخلّي الباقي اختياري."
+   ],
+   [
+    "المكتبة بتشتغل على آيفون؟",
+    "أيوه، upgrader بتقرا النسخة من App Store على iOS ومن Google Play على أندرويد بنفس الكود."
+   ]
+  ]
+ },
+ {
+  "slug": "firebase-push-notifications-flutter",
+  "date": "2026-12-15",
+  "icon": "chat",
+  "color": "#e0457b",
+  "title": "إشعارات Firebase في Flutter بـ FCM HTTP v1 — من الإعداد للإرسال",
+  "desc": "إزاي تاخد إذن الإشعارات وتجيب الـ token، وإزاي تبعت إشعار بـ FCM HTTP v1 بحساب خدمة — ومكان الكود ده الصح في المشروع الحقيقي.",
+  "minutes": 5,
+  "video": {
+   "id": "_Vq843-9yzI",
+   "title": "Firebase Push Notifications in Flutter: Step-by-Step Guide V1 | عربي",
+   "date": "2024-10-24T02:49:40-07:00",
+   "duration": "PT5M43S"
+  },
+  "body": [
+   [
+    "p",
+    "جوجل وقّفت طريقة الإرسال القديمة (Legacy server key)، وبقى الإرسال بـ FCM HTTP v1 بس. الفرق الأساسي: بدل مفتاح ثابت، بتاخد Access token قصير العمر من حساب خدمة (Service account). ده اللي شرحته في الفيديو، وهنا الخطوات مكتوبة."
+   ],
+   [
+    "h2",
+    "1. في التطبيق: الإذن والـ token"
+   ],
+   [
+    "code",
+    "flutter pub add firebase_core firebase_messaging"
+   ],
+   [
+    "code",
+    "final messaging = FirebaseMessaging.instance;\n\n// أندرويد 13+ وiOS بيطلبوا إذن من المستخدم\nawait messaging.requestPermission();\n\n// ده العنوان اللي هتبعت عليه الإشعار للجهاز ده\nfinal token = await messaging.getToken();"
+   ],
+   [
+    "p",
+    "احفظ الـ token ده عند المستخدم في قاعدة البيانات (Firestore أو الباك إند بتاعك)، وحدّثه لما يتغير:"
+   ],
+   [
+    "code",
+    "FirebaseMessaging.instance.onTokenRefresh.listen(saveToken);"
+   ],
+   [
+    "p",
+    "وعشان الإشعارات توصل والتطبيق مقفول، سجّل معالج للخلفية في main:"
+   ],
+   [
+    "code",
+    "@pragma('vm:entry-point')\nFuture<void> _onBackground(RemoteMessage message) async {\n  await Firebase.initializeApp();\n}\n\nvoid main() async {\n  WidgetsFlutterBinding.ensureInitialized();\n  await Firebase.initializeApp();\n  FirebaseMessaging.onBackgroundMessage(_onBackground);\n  runApp(const MyApp());\n}"
+   ],
+   [
+    "h2",
+    "2. الإرسال: Access token من حساب الخدمة"
+   ],
+   [
+    "p",
+    "من Firebase Console ← Project settings ← Service accounts، نزّل ملف JSON. بمكتبة googleapis_auth بتحوله لـ token:"
+   ],
+   [
+    "code",
+    "final credentials = ServiceAccountCredentials.fromJson(serviceAccountJson);\nfinal client = await clientViaServiceAccount(\n  credentials,\n  ['https://www.googleapis.com/auth/firebase.messaging'],\n);\nfinal accessToken = client.credentials.accessToken.data;"
+   ],
+   [
+    "h2",
+    "3. الطلب نفسه"
+   ],
+   [
+    "code",
+    "POST https://fcm.googleapis.com/v1/projects/PROJECT_ID/messages:send\nAuthorization: Bearer ACCESS_TOKEN\nContent-Type: application/json\n\n{\n  \"message\": {\n    \"token\": \"DEVICE_TOKEN\",\n    \"notification\": { \"title\": \"طلبك اتشحن\", \"body\": \"هيوصلك بكرة\" },\n    \"data\": { \"orderId\": \"1234\" }\n  }\n}"
+   ],
+   [
+    "p",
+    "عايز تبعت لكل المشتركين في حاجة؟ بدل token استخدم \"topic\": \"news\"، وفي التطبيق messaging.subscribeToTopic('news')."
+   ],
+   [
+    "tip",
+    "مهم: ملف حساب الخدمة ده مفتاح كامل لمشروعك. لو حطيته جوه التطبيق، أي حد يقدر يطلّعه من الـ APK ويبعت إشعارات لكل مستخدمينك. في الفيديو شرحت الفكرة من التطبيق عشان تبقى واضحة، لكن في أي مشروع حقيقي خطوة 2 و3 مكانهم Cloud Functions أو الباك إند بتاعك، والتطبيق بيطلب منه يبعت."
+   ],
+   [
+    "h2",
+    "مشاكل بتتكرر"
+   ],
+   [
+    "ul",
+    [
+     "الإشعار مش بيظهر على أندرويد 13: المستخدم رفض الإذن، أو requestPermission متنادتش.",
+     "بيوصل والتطبيق مفتوح بس من غير ما يظهر: ده طبيعي، الإشعار وهو مفتوح بتعرضه انت بـ onMessage (مثلًا بمكتبة flutter_local_notifications).",
+     "خطأ 401 من FCM: الـ token انتهى (عمره ساعة)، أو الـ scope غلط."
+    ]
+   ]
+  ],
+  "faq": [
+   [
+    "لازم يبقى عندي سيرفر عشان أبعت إشعارات؟",
+    "عشان تبعت بأمان، أيوه، محتاج مكان غير التطبيق. أسهل حل Cloud Functions في Firebase نفسه. ولو الإشعارات يدوية بس (عروض مثلًا) تقدر تبعتها من Firebase Console من غير كود."
+   ],
+   [
+    "الطريقة دي بتشتغل على آيفون؟",
+    "أيوه، بس محتاج ترفع مفتاح APNs من حساب Apple Developer في إعدادات Firebase، وتفعّل Push Notifications في Xcode."
+   ]
+  ]
+ },
+ {
+  "slug": "google-sign-in-flutter-firebase",
+  "date": "2026-12-15",
+  "icon": "check",
+  "color": "#1f6feb",
+  "title": "تسجيل الدخول بجوجل في Flutter مع Firebase — وحل خطأ ApiException: 10",
+  "desc": "إعداد Google Sign-In مع Firebase Authentication: بصمة SHA-1، تفعيل المزوّد، والكود بنسخة google_sign_in الجديدة — وليه بيشتغل في الديباج ويقف بعد الرفع.",
+  "minutes": 5,
+  "video": {
+   "id": "JB8ibvk5rts",
+   "title": "Add Google-login to a Flutter app using Firebase Authentication | عربي",
+   "date": "2024-08-13T19:23:14-07:00",
+   "duration": "PT8M46S"
+  },
+  "body": [
+   [
+    "p",
+    "زرار \"الدخول بجوجل\" بيرفع عدد اللي بيسجلوا في التطبيق جدًا، لأن المستخدم مش محتاج يكتب إيميل ولا يفتكر باسورد. الإعداد بسيط، بس فيه خطوة واحدة بتوقّع ناس كتير: بصمة SHA-1."
+   ],
+   [
+    "h2",
+    "1. بصمة SHA-1"
+   ],
+   [
+    "p",
+    "جوجل لازم تعرف إن التطبيق اللي بيطلب الدخول هو تطبيقك فعلًا. هتجيب البصمة بأي طريقة من دول:"
+   ],
+   [
+    "code",
+    "cd android\n./gradlew signingReport\n\n# أو من ملف APK مبني\nkeytool -printcert -jarfile app-debug.apk"
+   ],
+   [
+    "p",
+    "خد SHA-1 (ويُفضّل SHA-256 كمان) وحطهم في Firebase Console ← Project settings ← تطبيق الأندرويد ← Add fingerprint. بعدها نزّل google-services.json الجديد أو شغّل flutterfire configure تاني."
+   ],
+   [
+    "h2",
+    "2. فعّل جوجل في Firebase"
+   ],
+   [
+    "p",
+    "Authentication ← Sign-in method ← Google ← Enable، واختار إيميل الدعم."
+   ],
+   [
+    "h2",
+    "3. الكود"
+   ],
+   [
+    "code",
+    "flutter pub add firebase_core firebase_auth google_sign_in"
+   ],
+   [
+    "p",
+    "من نسخة 7 من google_sign_in الـ API اتغيّر: بقى فيه instance واحد بتعمله initialize مرة واحدة، وauthenticate بدل signIn:"
+   ],
+   [
+    "code",
+    "Future<UserCredential> signInWithGoogle() async {\n  final google = GoogleSignIn.instance;\n  await google.initialize(); // مرة واحدة في بداية التطبيق\n\n  final account = await google.authenticate();\n  final idToken = account.authentication.idToken;\n\n  final credential = GoogleAuthProvider.credential(idToken: idToken);\n  return FirebaseAuth.instance.signInWithCredential(credential);\n}"
+   ],
+   [
+    "p",
+    "وللخروج، اخرج من الاتنين عشان المرة الجاية يسأله يختار حساب:"
+   ],
+   [
+    "code",
+    "await GoogleSignIn.instance.signOut();\nawait FirebaseAuth.instance.signOut();"
+   ],
+   [
+    "p",
+    "لو مشروعك لسه على نسخة 6، الكود اللي في الفيديو (GoogleSignIn().signIn()) شغال زي ما هو."
+   ],
+   [
+    "h2",
+    "ليه بيشتغل عندي ويقف بعد الرفع على جوجل بلاي؟"
+   ],
+   [
+    "p",
+    "ده أشهر سؤال في الكومنتات. لما ترفع على جوجل بلاي، جوجل بتعيد توقيع التطبيق بمفتاح تاني (Play App Signing)، فالـ SHA-1 بتاع النسخة اللي على المتجر غير اللي عندك. النتيجة: خطأ ApiException: 10 أو DEVELOPER_ERROR."
+   ],
+   [
+    "tip",
+    "الحل: من Play Console ← Test and release ← Setup ← App signing (أو App integrity)، انسخ SHA-1 بتاع App signing key وضيفه في Firebase جنب البصمة بتاعتك. مش محتاج ترفع نسخة جديدة."
+   ]
+  ],
+  "faq": [
+   [
+    "محتاج أعمل حاجة لآيفون؟",
+    "أيوه، ضيف تطبيق iOS في Firebase، وحط الـ REVERSED_CLIENT_ID من GoogleService-Info.plist في URL Types في Xcode (أو Info.plist)."
+   ],
+   [
+    "ظهرلي خطأ إن serverClientId ناقص؟",
+    "حط الـ Web client ID (من Google Cloud Console أو من google-services.json، النوع 3) في google.initialize(serverClientId: ...)."
+   ]
+  ]
+ },
+ {
+  "slug": "fix-compiledebugkotlin-flutter",
+  "date": "2026-12-15",
+  "icon": "server",
+  "color": "#6d4aff",
+  "title": "حل خطأ Execution failed for task ':app:compileDebugKotlin' في Flutter",
+  "desc": "الخطأ ده غالبًا معناه إن نسخة Kotlin في مشروعك أقدم من اللي مكتبة محتاجاها. إزاي تعرف ده وتغيّر النسخة في دقيقة.",
+  "minutes": 2,
+  "video": {
+   "id": "a9JrFVNbZZ0",
+   "title": "How to fix \"Execution failed for task ':app:compileDebugKotlin'\" | عربي",
+   "date": "2024-12-08T17:36:17-08:00",
+   "duration": "PT54S"
+  },
+  "body": [
+   [
+    "p",
+    "ضفت مكتبة جديدة أو حدّثت Flutter، وفجأة التطبيق مش بيشتغل على أندرويد والرسالة دي:"
+   ],
+   [
+    "code",
+    "Execution failed for task ':app:compileDebugKotlin'.\n> A failure occurred while executing\n  org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction"
+   ],
+   [
+    "p",
+    "لو طلعت شوية في اللوج، غالبًا هتلاقي سطر زي: Module was compiled with an incompatible version of Kotlin. معناه إن مكتبة عندك متبنية بنسخة Kotlin أحدث من اللي مشروعك شغال بيها."
+   ],
+   [
+    "h2",
+    "الحل: ارفع نسخة Kotlin"
+   ],
+   [
+    "p",
+    "في المشاريع الجديدة النسخة في android/settings.gradle (أو settings.gradle.kts):"
+   ],
+   [
+    "code",
+    "plugins {\n    id \"dev.flutter.flutter-plugin-loader\" version \"1.0.0\"\n    id \"com.android.application\" version \"8.7.3\" apply false\n    id \"org.jetbrains.kotlin.android\" version \"2.1.0\" apply false\n}"
+   ],
+   [
+    "p",
+    "في المشاريع الأقدم هتلاقيها في android/build.gradle:"
+   ],
+   [
+    "code",
+    "buildscript {\n    ext.kotlin_version = '2.1.0'\n}"
+   ],
+   [
+    "p",
+    "غيّر الرقم لنسخة أحدث، وبعدين:"
+   ],
+   [
+    "code",
+    "flutter clean\nflutter pub get\nflutter run"
+   ],
+   [
+    "tip",
+    "متختارش أحدث نسخة Kotlin وخلاص: كل نسخة ليها نسخ معيّنة من Gradle و Android Gradle Plugin بتشتغل معاها. بص على [جدول التوافق الرسمي](https://kotlinlang.org/docs/releases.html#kotlin-release-compatibility) قبل ما تغيّر، والأرقام اللي فوق مجرد مثال."
+   ],
+   [
+    "p",
+    "لو لسه الخطأ موجود، اقرا أول سطر فيه error: في اللوج — ساعات بيبقى خطأ كود عادي في ملف Kotlin، مش مشكلة نسخ."
+   ]
+  ],
+  "faq": [
+   [
+    "لازم أحدّث Gradle كمان؟",
+    "ساعات. لو نسخة Kotlin الجديدة محتاجة Android Gradle Plugin أحدث، هتغيّر رقمه في نفس الملف، ونسخة Gradle نفسها في android/gradle/wrapper/gradle-wrapper.properties."
+   ]
+  ]
  }
 ]

@@ -492,6 +492,21 @@ def article_page(a):
         elif kind == "h3": out.append(f"<h3>{e(val)}</h3>")
         elif kind == "tip": out.append(f'<aside class="art__tip">{icon("star")}<p>{inline(val)}</p></aside>')
     qa = "".join(f'<details><summary>{e(q)}<span class="pm" aria-hidden="true"></span></summary><p>{e(x)}</p></details>' for q, x in a.get("faq", []))
+    v = a.get("video")
+    vid_html = vid_ld = ""
+    if v:
+        watch = f"https://www.youtube.com/watch?v={v['id']}"
+        thumb = f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
+        vid_html = f'''<figure class="art__vid">
+      <a class="vid" href="{watch}" data-yt="{v['id']}" target="_blank" rel="noopener" aria-label="{e("شغّل الفيديو: " + v["title"])}">
+        <img src="{thumb}" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </a>
+      <figcaption>{ICONS["youtube"]}<span>الشرح بالفيديو على قناتي: <a href="{watch}" target="_blank" rel="noopener">{e(v["title"])}</a></span></figcaption>
+    </figure>'''
+        vid_ld = {"@type": "VideoObject", "@id": page_url("ar") + path + "#video", "name": v["title"], "description": a["desc"], "inLanguage": "ar",
+                  "thumbnailUrl": thumb, "uploadDate": v["date"], "duration": v["duration"],
+                  "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": watch, "author": {"@id": f"{BASE}/#person"}}
     others = [x for x in ARTICLES if x is not a]
     main = f'''
 <article class="sec pj art">
@@ -500,6 +515,7 @@ def article_page(a):
     <h1>{e(a["title"])}</h1>
     <p class="pj__lead">{e(a["desc"])}</p>
     <a class="art__by" href="/ar/about/"><img src="{A("assets/michael-adel.webp")}" alt="" width="44" height="44"><span><small>{e(U["by"])}</small><b>{e(SITE["name"]["ar"])}</b></span><span class="art__date"><time datetime="{a["date"]}">{a["date"]}</time> · {a["minutes"]} {e(U["minutes"])}</span></a>
+    {vid_html}
     <div class="art__body">{"".join(out)}</div>
     {f'<h2 class="pj__h">{e(U["art_faq"])}</h2><div class="faq__list">{qa}</div>' if qa else ""}
     <div class="cta pj__cta">
@@ -517,6 +533,7 @@ def article_page(a):
          "inLanguage": "ar", "datePublished": a["date"], "dateModified": a["date"], "image": f"{BASE}/assets/og.jpg",
          "author": {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "url": page_url("ar") + "about/"},
          "publisher": {"@id": f"{BASE}/#person"}, "isPartOf": {"@id": page_url("ar") + "blog/"}},
+        *([vid_ld] if vid_ld else []),
         *([{"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "ar", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a["faq"]]}] if a.get("faq") else []),
         {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "alternateName": SITE["name"]["ar"], "url": BASE + "/",
