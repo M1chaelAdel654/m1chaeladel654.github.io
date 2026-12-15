@@ -1,0 +1,520 @@
+{
+ "ui": {
+  "en": {
+   "services": "Services",
+   "services_h1": "Services: mobile apps, learning platforms & websites",
+   "services_lead": "Everything I build, explained simply — pick what fits your business, or message me and we'll figure it out together.",
+   "services_desc": "Mobile app development, learning platforms for teachers, websites for clinics and companies, online payments and management systems — in Egypt and the Gulf.",
+   "deliverables": "What you get",
+   "examples": "Examples of my work",
+   "other_services": "Other services",
+   "cities": "Cities I work with",
+   "service_cta": "Ask about this service",
+   "city_why": "Why work with me",
+   "city_services": "What I can build for you",
+   "faq": "Frequently asked questions",
+   "areas_kicker": "Serving clients in",
+   "all_services": "All services",
+   "learn_more": "Learn more"
+  },
+  "ar": {
+   "services": "الخدمات",
+   "services_h1": "خدماتي: تطبيقات موبايل ومنصات تعليمية ومواقع",
+   "services_lead": "كل اللي بعمله ببساطة — اختار اللي يناسب شغلك، أو ابعتلي رسالة ونحدده سوا.",
+   "services_desc": "برمجة تطبيقات موبايل، منصات تعليمية للمدرسين، مواقع للعيادات والشركات، دفع إلكتروني وأنظمة إدارة — في مصر والخليج.",
+   "deliverables": "هتاخد إيه",
+   "examples": "أمثلة من شغلي",
+   "other_services": "خدمات تانية",
+   "cities": "المدن اللي بشتغل فيها",
+   "service_cta": "اسأل عن الخدمة دي",
+   "city_why": "ليه تشتغل معايا",
+   "city_services": "أقدر أعملك إيه",
+   "faq": "أسئلة شائعة",
+   "areas_kicker": "بخدم العملاء في",
+   "all_services": "كل الخدمات",
+   "learn_more": "اعرف أكتر"
+  }
+ },
+ "services": {
+  "flutter-app-development": {
+   "related": [
+    "my-network",
+    "elmnasa",
+    "dahab",
+    "el-hawy"
+   ],
+   "en": {
+    "title": "Flutter mobile app development",
+    "h1": "Flutter app development in Egypt & the Gulf",
+    "desc": "Hire a Flutter developer to build your Android and iOS app from one codebase — Clean Architecture, BLoC, Firebase and REST APIs, published to Google Play and the App Store.",
+    "intro": "One Flutter codebase gives you an Android app, an iOS app and — when you need it — a web or desktop version. I design, build and publish the whole thing: from the first screen sketch to the Google Play listing. My apps on the store have thousands of downloads, and every one of them is built on Clean Architecture so it stays easy to grow.",
+    "deliverables": [
+     "Android + iOS app from one Flutter codebase",
+     "UI designed around your brand",
+     "Clean, organized code that is easy to grow later",
+     "Firebase: auth, Firestore, push notifications",
+     "Integration with your API or a new backend",
+     "Publishing to Google Play and the App Store",
+     "Source code and documentation handed over to you"
+    ],
+    "faq": [
+     [
+      "How much does a Flutter app cost?",
+      "It depends on the screens and features. After a short call I send a fixed quote with a clear scope, so there are no surprises."
+     ],
+     [
+      "How long does it take?",
+      "A focused first version usually takes 3–8 weeks. You get a test build every week."
+     ],
+     [
+      "Do you publish the app on Google Play?",
+      "Yes — I prepare the listing, screenshots and release, on your developer account so you own the app."
+     ],
+     [
+      "Will I get the source code?",
+      "Yes. You own the code, the store account and the data."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "برمجة تطبيقات موبايل Flutter",
+    "h1": "برمجة تطبيقات موبايل Flutter في مصر والخليج",
+    "desc": "مبرمج Flutter لعمل تطبيق أندرويد و iOS بكود واحد — Clean Architecture و BLoC و Firebase و REST API، ورفعه على جوجل بلاي وآب ستور.",
+    "intro": "كود Flutter واحد بيديك تطبيق أندرويد وتطبيق آيفون — ولو احتجت، نسخة ويب أو ديسكتوب كمان. أنا بصمم وببرمج وبرفع التطبيق كامل: من أول رسمة للشاشة لحد صفحته على جوجل بلاي. تطبيقاتي على المتجر عليها آلاف التحميلات، وكلها مبنية بـ Clean Architecture عشان تفضل سهلة تكبر.",
+    "deliverables": [
+     "تطبيق أندرويد + آيفون بكود Flutter واحد",
+     "تصميم واجهات بهوية البراند بتاعك",
+     "كود منظم وسهل يكبر مع شغلك",
+     "Firebase: تسجيل دخول و Firestore وإشعارات",
+     "ربط بالـ API بتاعك أو باك إند جديد",
+     "رفع التطبيق على جوجل بلاي وآب ستور",
+     "تسليم الكود والتوثيق ليك"
+    ],
+    "faq": [
+     [
+      "عمل تطبيق Flutter بيتكلف كام؟",
+      "على حسب عدد الشاشات والمميزات. بعد مكالمة قصيرة ببعتلك عرض سعر ثابت بنطاق شغل واضح من غير مفاجآت."
+     ],
+     [
+      "التطبيق بياخد وقت قد إيه؟",
+      "النسخة الأولى غالبًا من 3 لـ 8 أسابيع، ومعاك نسخة تجريبية كل أسبوع."
+     ],
+     [
+      "بترفع التطبيق على جوجل بلاي؟",
+      "أيوه — بجهز صفحة التطبيق والصور والإصدار على حساب المطور بتاعك، عشان التطبيق يبقى ملكك."
+     ],
+     [
+      "هاخد الكود؟",
+      "أيوه. الكود والحساب والبيانات كلها ملكك."
+     ]
+    ]
+   },
+   "icon": "devices"
+  },
+  "educational-platforms": {
+   "related": [
+    "el-hawy",
+    "kyrillos-kased",
+    "yalla-arabi",
+    "mena-shikorel",
+    "elmnasa"
+   ],
+   "en": {
+    "title": "Educational platforms for teachers",
+    "h1": "Educational platform development for teachers",
+    "desc": "Your own learning platform: Android app + website + admin panel with courses, video lessons, exams, codes and payments, attendance with QR, and student ranking — under your brand.",
+    "intro": "Teachers I work with stop depending on WhatsApp groups and scattered drive links. They get their own platform: an app on Google Play with their name, a website, and a dashboard to manage students, lessons, exams and subscriptions. I've built platforms for science, math, Arabic, and social studies teachers — from middle school to Thanaweya Amma.",
+    "deliverables": [
+     "Android app published under your name",
+     "Website with registration and course pages",
+     "Admin dashboard for lessons, exams and students",
+     "Video lessons protected per student/device",
+     "Online exams with instant results and leaderboard",
+     "Subscriptions, codes and payment tracking",
+     "QR attendance for your center",
+     "Push notifications to students"
+    ],
+    "faq": [
+     [
+      "Can students watch videos without sharing accounts?",
+      "Yes — accounts can be bound to one device, so a paid subscription can't be shared."
+     ],
+     [
+      "Do I need to manage servers?",
+      "No. I set up hosting and keep the platform running; you only manage content from the dashboard."
+     ],
+     [
+      "Can I take payments online?",
+      "Yes, through a payment gateway like Paymob, or with activation codes you sell yourself."
+     ],
+     [
+      "Can parents follow their children?",
+      "Yes, grades, attendance and exam results can be shared with parents."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "منصات تعليمية للمدرسين",
+    "h1": "عمل منصة تعليمية للمدرسين — تطبيق وموقع ولوحة تحكم",
+    "desc": "منصة تعليمية خاصة بيك: تطبيق أندرويد + موقع + لوحة تحكم فيها كورسات وفيديوهات وامتحانات وأكواد ودفع، وحضور بالـ QR، وترتيب للطلاب — باسمك وببراندك.",
+    "intro": "المدرسين اللي بشتغل معاهم بيبطلوا يعتمدوا على جروبات الواتساب ولينكات الدرايف المتلخبطة. بياخدوا منصة خاصة بيهم: تطبيق على جوجل بلاي باسمهم، وموقع، ولوحة تحكم يديروا منها الطلاب والدروس والامتحانات والاشتراكات. عملت منصات لمدرسين علوم ورياضيات وعربي ودراسات — من إعدادي لحد الثانوية العامة.",
+    "deliverables": [
+     "تطبيق أندرويد منشور باسمك",
+     "موقع فيه تسجيل وصفحات الكورسات",
+     "لوحة تحكم للدروس والامتحانات والطلاب",
+     "فيديوهات محمية لكل طالب وجهاز",
+     "امتحانات أونلاين بنتيجة فورية ولوحة ترتيب",
+     "اشتراكات وأكواد ومتابعة المدفوعات",
+     "حضور بالـ QR للسنتر",
+     "إشعارات للطلاب"
+    ],
+    "faq": [
+     [
+      "الطلاب ممكن يشاركوا الحساب؟",
+      "لأ — الحساب ممكن يتربط بجهاز واحد، فالاشتراك المدفوع مايتشاركش."
+     ],
+     [
+      "محتاج أدير سيرفرات؟",
+      "لأ. أنا بجهز الاستضافة وبتابع المنصة، وإنت بتدير المحتوى من لوحة التحكم بس."
+     ],
+     [
+      "أقدر آخد فلوس أونلاين؟",
+      "أيوه، من خلال بوابة دفع زي Paymob، أو بأكواد تفعيل بتبيعها بنفسك."
+     ],
+     [
+      "ولي الأمر يقدر يتابع؟",
+      "أيوه، الدرجات والحضور ونتايج الامتحانات ممكن توصل لولي الأمر."
+     ]
+    ]
+   },
+   "icon": "school"
+  },
+  "websites": {
+   "related": [
+    "dr-mena-fawzy",
+    "waslaa-tech",
+    "mena-shikorel",
+    "kyrillos-kased"
+   ],
+   "en": {
+    "title": "Websites for clinics & companies",
+    "h1": "Website development for clinics & companies",
+    "desc": "Fast, SEO-ready websites with online booking, payments, blogs and dashboards — built with Next.js to rank on Google in Arabic and English.",
+    "intro": "A website should bring you customers, not just exist. I build fast websites with Next.js or static HTML, designed to show up on Google for what your customers search. For clinics that means online booking and payment; for companies, a clear offer, a blog and a dashboard.",
+    "deliverables": [
+     "Custom design — no templates",
+     "Arabic & English with proper SEO",
+     "Online booking and payment where needed",
+     "Blog for content marketing",
+     "Admin dashboard",
+     "Google Search Console & analytics setup"
+    ],
+    "faq": [
+     [
+      "Will my website appear on Google?",
+      "Every page is built with SEO in mind — titles, structured data, speed and content. Ranking also depends on competition and time."
+     ],
+     [
+      "Can patients book and pay online?",
+      "Yes — booking, lookup and payment through a gateway are all possible."
+     ],
+     [
+      "Do you handle the domain and hosting?",
+      "Yes, I can set up the domain, hosting and email for you."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "مواقع للعيادات والشركات",
+    "h1": "تصميم مواقع للعيادات والشركات",
+    "desc": "مواقع سريعة ومهيأة لمحركات البحث، فيها حجز ودفع أونلاين ومدونة ولوحة تحكم — مبنية بـ Next.js عشان تظهر في جوجل بالعربي والإنجليزي.",
+    "intro": "الموقع لازم يجيبلك عملاء، مش يبقى موجود وخلاص. ببني مواقع سريعة بـ Next.js أو HTML، متصممة إنها تظهر في جوجل على اللي عملاءك بيدوروا عليه. للعيادات ده معناه حجز ودفع أونلاين، وللشركات عرض واضح ومدونة ولوحة تحكم.",
+    "deliverables": [
+     "تصميم خاص — مش قالب جاهز",
+     "عربي وإنجليزي مع SEO صح",
+     "حجز ودفع أونلاين لو محتاج",
+     "مدونة للتسويق بالمحتوى",
+     "لوحة تحكم",
+     "إعداد Google Search Console والإحصائيات"
+    ],
+    "faq": [
+     [
+      "الموقع هيظهر في جوجل؟",
+      "كل صفحة متبنية بالـ SEO — العناوين والبيانات المنظمة والسرعة والمحتوى. الترتيب كمان بيعتمد على المنافسة والوقت."
+     ],
+     [
+      "المريض يقدر يحجز ويدفع أونلاين؟",
+      "أيوه — الحجز ومتابعته والدفع ببوابة دفع، كله ممكن."
+     ],
+     [
+      "بتجهز الدومين والاستضافة؟",
+      "أيوه، أقدر أجهزلك الدومين والاستضافة والإيميل."
+     ]
+    ]
+   },
+   "icon": "globe-hist"
+  },
+  "payment-integration": {
+   "related": [
+    "medmisr-direct",
+    "dr-mena-fawzy",
+    "el-hawy"
+   ],
+   "en": {
+    "title": "Payment gateway integration",
+    "h1": "Paymob & payment gateway integration in Flutter",
+    "desc": "Integrate Paymob and other payment gateways in your Flutter app or website: checkout, callbacks, validation and every error case handled securely.",
+    "intro": "Payments are where apps lose users and money if the details are wrong. I've integrated Paymob end-to-end across several transaction types — checkout, callbacks, server-side validation and every edge case — so your customers can pay by card or wallet without friction.",
+    "deliverables": [
+     "Paymob (cards, wallets) or another gateway",
+     "Secure flow: secrets stay on the server",
+     "Callback / webhook validation",
+     "Clear success, failure and pending states",
+     "Order and transaction records",
+     "Testing in sandbox before going live"
+    ],
+    "faq": [
+     [
+      "Is it safe to put the Paymob API key in the app?",
+      "No — and I never do. Keys stay on the server; the app only receives a payment token."
+     ],
+     [
+      "Which payment methods are supported?",
+      "With Paymob: cards, mobile wallets and more, depending on your account."
+     ],
+     [
+      "Can you add payments to my existing app?",
+      "Yes, I can integrate payments into an existing Flutter app or website."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "ربط بوابات الدفع",
+    "h1": "ربط Paymob وبوابات الدفع في Flutter",
+    "desc": "ربط Paymob وبوابات الدفع في تطبيقك أو موقعك: الدفع والـ Callback والتحقق والتعامل الآمن مع كل حالات الخطأ.",
+    "intro": "الدفع هو المكان اللي التطبيقات بتخسر فيه عملاء وفلوس لو التفاصيل غلط. ربطت Paymob من البداية للنهاية لأكتر من نوع معاملة — الدفع والـ Callback والتحقق من السيرفر وكل الحالات الاستثنائية — عشان عملاءك يدفعوا بالكارت أو المحفظة بسهولة.",
+    "deliverables": [
+     "Paymob (كروت ومحافظ) أو أي بوابة تانية",
+     "دفع آمن: المفاتيح بتفضل على السيرفر",
+     "التحقق من الـ Callback / Webhook",
+     "حالات واضحة للنجاح والفشل والانتظار",
+     "سجل للطلبات والمعاملات",
+     "تجربة على بيئة الاختبار قبل التشغيل"
+    ],
+    "faq": [
+     [
+      "ينفع أحط API Key بتاع Paymob في التطبيق؟",
+      "لأ — وعمري ما بعملها. المفاتيح بتفضل على السيرفر، والتطبيق بياخد Payment Token بس."
+     ],
+     [
+      "إيه طرق الدفع المتاحة؟",
+      "مع Paymob: الكروت والمحافظ الإلكترونية وغيرها حسب حسابك."
+     ],
+     [
+      "تقدر تضيف الدفع لتطبيق موجود؟",
+      "أيوه، أقدر أربط الدفع في تطبيق Flutter أو موقع موجود."
+     ]
+    ]
+   },
+   "icon": "card-pulse"
+  },
+  "management-systems": {
+   "related": [
+    "waslaa-tech",
+    "attendance-zone",
+    "dafter",
+    "el-malak-church",
+    "mikrotik-manager"
+   ],
+   "en": {
+    "title": "Custom management systems",
+    "h1": "Custom management systems & business apps",
+    "desc": "Apps and systems built around how your business works: attendance, accounting, church management, network and ISP management — with Excel reports.",
+    "intro": "Spreadsheets and paper stop scaling at some point. I build management systems that fit the way you already work — attendance for universities, accounting offices, church services, ISP and MikroTik networks — on mobile, desktop or web, with the reports you need exported to Excel.",
+    "deliverables": [
+     "System designed around your workflow",
+     "Mobile, desktop or web — or all of them",
+     "Roles and permissions",
+     "Search, filters and dashboards",
+     "Excel / PDF reports",
+     "Notifications and WhatsApp alerts"
+    ],
+    "faq": [
+     [
+      "Can it work on desktop and mobile?",
+      "Yes — Flutter runs on Android, iOS, Windows and the web from one codebase."
+     ],
+     [
+      "Can you import my existing data?",
+      "Yes, usually from Excel sheets."
+     ],
+     [
+      "Is my data secure?",
+      "Access is controlled by roles, and data is backed up regularly."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "أنظمة إدارة مخصصة",
+    "h1": "برمجة أنظمة إدارة مخصصة وتطبيقات للشركات",
+    "desc": "تطبيقات وأنظمة متفصلة على طريقة شغلك: حضور وغياب، محاسبة، إدارة كنائس، إدارة شبكات وشركات إنترنت — مع تقارير Excel.",
+    "intro": "الإكسل والورق بيوقفوا عند حد معين. ببني أنظمة إدارة على مقاس طريقة شغلك — حضور للجامعات، مكاتب محاسبة، خدمات الكنايس، شركات الإنترنت وشبكات MikroTik — على الموبايل أو الديسكتوب أو الويب، مع التقارير اللي محتاجها على Excel.",
+    "deliverables": [
+     "نظام متصمم على طريقة شغلك",
+     "موبايل أو ديسكتوب أو ويب — أو كلهم",
+     "صلاحيات وأدوار للمستخدمين",
+     "بحث وفلاتر ولوحات متابعة",
+     "تقارير Excel و PDF",
+     "إشعارات وتنبيهات واتساب"
+    ],
+    "faq": [
+     [
+      "ينفع يشتغل على الكمبيوتر والموبايل؟",
+      "أيوه — Flutter بيشتغل على أندرويد وآيفون وويندوز والويب بكود واحد."
+     ],
+     [
+      "تقدر تنقل البيانات اللي عندي؟",
+      "أيوه، غالبًا من ملفات Excel."
+     ],
+     [
+      "بياناتي في أمان؟",
+      "الدخول بصلاحيات، والبيانات بتتعمل لها نسخ احتياطية بشكل دوري."
+     ]
+    ]
+   },
+   "icon": "ledger"
+  }
+ },
+ "cities": {
+  "minya": {
+   "en": {
+    "name": "Minya",
+    "h1": "Mobile app developer in Minya",
+    "intro": "Need to meet in person? Minya is within easy reach, so we can meet at your center, clinic or office. Teachers and businesses in Minya, Mallawi, Samalut and Beni Mazar can get an app or platform built with support from someone who knows the market."
+   },
+   "ar": {
+    "name": "المنيا",
+    "h1": "مبرمج تطبيقات موبايل في المنيا",
+    "intro": "لو محتاج نتقابل، المنيا في المتناول — نقدر نتقابل في السنتر أو العيادة أو المكتب. المدرسين والشركات في المنيا وملوي وسمالوط وبني مزار يقدروا يعملوا تطبيق أو منصة مع حد فاهم السوق."
+   }
+  },
+  "beni-suef": {
+   "en": {
+    "name": "Beni Suef",
+    "h1": "Mobile app developer in Beni Suef",
+    "intro": "I teach at the Faculty of Computer Science at Nahda University in Beni Suef, so I'm in the city every week. I build apps, learning platforms and websites for teachers, clinics and companies in Beni Suef — with regular meetings and weekly test builds."
+   },
+   "ar": {
+    "name": "بني سويف",
+    "h1": "مبرمج تطبيقات موبايل في بني سويف",
+    "intro": "أنا معيد بكلية علوم الحاسب بجامعة النهضة في بني سويف، يعني موجود في المدينة كل أسبوع. ببني تطبيقات ومنصات تعليمية ومواقع للمدرسين والعيادات والشركات في بني سويف — مع مقابلات منتظمة ونسخة تجريبية كل أسبوع."
+   }
+  },
+  "assiut": {
+   "en": {
+    "name": "Assiut",
+    "h1": "Mobile app developer in Assiut",
+    "intro": "Assiut has a huge student market — which is why learning platforms for teachers are one of the most requested projects there. I build them end-to-end: app, website and admin panel, plus business apps and websites for companies and clinics."
+   },
+   "ar": {
+    "name": "أسيوط",
+    "h1": "مبرمج تطبيقات موبايل في أسيوط",
+    "intro": "أسيوط فيها سوق طلاب كبير جدًا — وعشان كده المنصات التعليمية للمدرسين من أكتر المشاريع المطلوبة هناك. ببنيها كاملة: تطبيق وموقع ولوحة تحكم، وكمان تطبيقات ومواقع للشركات والعيادات."
+   }
+  },
+  "cairo": {
+   "en": {
+    "name": "Cairo",
+    "h1": "Flutter developer in Cairo",
+    "intro": "I work with clinics, startups and companies in Cairo and Giza — including a Cairo OB/GYN clinic whose website handles online booking and payment. Everything runs remotely with clear milestones, and we can meet when needed."
+   },
+   "ar": {
+    "name": "القاهرة",
+    "h1": "مبرمج Flutter في القاهرة",
+    "intro": "بشتغل مع عيادات وشركات ناشئة وشركات في القاهرة والجيزة — منهم عيادة نسا وتوليد في القاهرة موقعها فيه حجز ودفع أونلاين. الشغل كله أونلاين بمراحل واضحة، ونقدر نتقابل لو احتجنا."
+   }
+  },
+  "saudi-arabia": {
+   "en": {
+    "name": "Saudi Arabia",
+    "h1": "Hire a Flutter developer for your app in Saudi Arabia",
+    "intro": "Businesses in Riyadh, Jeddah and Dammam can work with me remotely to build Arabic-first apps and websites. You get high-quality Flutter apps, Arabic RTL done right, and a developer in a close time zone."
+   },
+   "ar": {
+    "name": "السعودية",
+    "h1": "مبرمج تطبيقات Flutter للسعودية",
+    "intro": "الشركات في الرياض وجدة والدمام تقدر تشتغل معايا أونلاين لعمل تطبيقات ومواقع عربي أولًا. هتاخد تطبيق Flutter بجودة عالية، وواجهة عربي RTL مظبوطة، ومطور في توقيت قريب منك."
+   }
+  },
+  "uae": {
+   "en": {
+    "name": "UAE",
+    "h1": "Flutter app developer for the UAE",
+    "intro": "For businesses in Dubai, Abu Dhabi and Sharjah I build bilingual Arabic/English apps and websites, delivered remotely with weekly builds and clear communication."
+   },
+   "ar": {
+    "name": "الإمارات",
+    "h1": "مبرمج تطبيقات Flutter للإمارات",
+    "intro": "للشركات في دبي وأبوظبي والشارقة ببني تطبيقات ومواقع عربي وإنجليزي، بتسليم أونلاين ونسخة كل أسبوع وتواصل واضح."
+   }
+  },
+  "kuwait": {
+   "en": {
+    "name": "Kuwait",
+    "h1": "Flutter app developer for Kuwait",
+    "intro": "Businesses in Kuwait can get Arabic-first Flutter apps for Android and iOS — education, services and business apps — built remotely with regular updates."
+   },
+   "ar": {
+    "name": "الكويت",
+    "h1": "مبرمج تطبيقات Flutter للكويت",
+    "intro": "الشركات في الكويت تقدر تاخد تطبيقات Flutter عربي أولًا لأندرويد وآيفون — تعليمية وخدمية وتطبيقات أعمال — بتتنفذ أونلاين مع متابعة منتظمة."
+   }
+  }
+ },
+ "city_common": {
+  "en": {
+   "why": [
+    "Arabic-first, right-to-left done right",
+    "Clean, organized code that is easy to grow later",
+    "A test version every week — you see progress as it happens",
+    "Published apps with thousands of downloads"
+   ],
+   "faq": [
+    [
+     "Do we need to meet in person?",
+     "Not necessarily. Most projects run fully online with calls and weekly builds; for nearby cities we can meet when useful."
+    ],
+    [
+     "What kinds of apps do you build?",
+     "Learning platforms for teachers, booking and payment apps, business and management systems, and websites."
+    ],
+    [
+     "How do I start?",
+     "Send a WhatsApp message with your idea. We'll book a short call and you get a clear quote."
+    ]
+   ]
+  },
+  "ar": {
+   "why": [
+    "عربي أولًا وواجهة من اليمين للشمال مظبوطة",
+    "كود منظم وسهل يكبر مع شغلك",
+    "نسخة تجريبية كل أسبوع — بتشوف الشغل أول بأول",
+    "تطبيقات منشورة عليها آلاف التحميلات"
+   ],
+   "faq": [
+    [
+     "لازم نتقابل؟",
+     "مش شرط. أغلب المشاريع بتتم أونلاين بمكالمات ونسخة كل أسبوع، وللمدن القريبة نقدر نتقابل لو مفيد."
+    ],
+    [
+     "بتعمل تطبيقات إيه؟",
+     "منصات تعليمية للمدرسين، تطبيقات حجز ودفع، أنظمة إدارة وتطبيقات أعمال، ومواقع."
+    ],
+    [
+     "أبدأ إزاي؟",
+     "ابعت رسالة واتساب بفكرتك، نحدد مكالمة قصيرة وتاخد عرض سعر واضح."
+    ]
+   ]
+  }
+ }
+}

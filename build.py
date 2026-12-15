@@ -18,6 +18,7 @@ C = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
 SITE = C["site"]
 ARTICLES = json.loads((SRC / "articles.json").read_text(encoding="utf-8")) if (SRC / "articles.json").exists() else []
 MEDIA = json.loads((SRC / "media.json").read_text(encoding="utf-8")) if (SRC / "media.json").exists() else {}
+LAND = json.loads((SRC / "landing.json").read_text(encoding="utf-8")) if (SRC / "landing.json").exists() else {"services": {}, "cities": {}}
 from icons import icon  # noqa: E402
 
 
@@ -184,8 +185,17 @@ def footer_html(lang):
     U, wa = C["ui"][lang], wa_link(lang)
     social = "".join(f'<a href="{SITE["links"][k]}" target="_blank" rel="noopener me" aria-label="{k}">{ICONS[k]}</a>' for k in ("linkedin", "github", "youtube") if SITE["links"].get(k))
     about = f'<a class="foot__link" href="{home_of(lang)}about/">{e(U["about_link"])}</a>'
+    home = home_of(lang)
+    nav = ""
+    if LAND["services"]:
+        L = LAND["ui"][lang]
+        nav = f'''
+  <div class="wrap foot__nav">
+    <div><h2>{e(L["services"])}</h2><ul>{"".join(f'<li><a href="{home}services/{k}/">{e(v[lang]["title"])}</a></li>' for k, v in LAND["services"].items())}</ul></div>
+    <div><h2>{e(L["cities"])}</h2><ul>{"".join(f'<li><a href="{home}hire/{k}/">{e(v[lang]["h1"])}</a></li>' for k, v in LAND["cities"].items())}</ul></div>
+  </div>'''
     return f'''
-<footer class="foot">
+<footer class="foot">{nav}
   <div class="wrap foot__in">
     <span>© {date.today().year} · {e(U["footer"])} · {about}</span>
     <div class="social"><a href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICONS["wa"]}</a><a href="mailto:{SITE["email"]}" aria-label="Email">{ICONS["mail"]}</a>{social}</div>
@@ -272,6 +282,7 @@ def build(lang):
   <div class="wrap">
     <div class="sec__head"><h2>{e(U["for_title"])}</h2><p>{e(U["for_lead"])}</p></div>
     <div class="auds">{aud}</div>
+    {f'<div class="svc-links"><span>{e(LAND["ui"][lang]["services"])}:</span>' + "".join(f'<a href="{home}services/{k}/">{e(v[lang]["title"])}</a>' for k, v in LAND["services"].items()) + f'<a class="svc-links__all" href="{home}services/">{e(LAND["ui"][lang]["all_services"])}{ICONS["arrow"]}</a></div>' if LAND["services"] else ""}
   </div>
 </section>'''
 
@@ -395,7 +406,8 @@ def build(lang):
 </section>'''
 
     # ---------- contact ----------
-    areas = "".join(f"<li>{e(a)}</li>" for a in C["areas"][lang])
+    city_by_name = {v[lang]["name"]: k for k, v in LAND["cities"].items()}
+    areas = "".join(f'<li><a href="{home}hire/{city_by_name[a]}/">{e(a)}</a></li>' if a in city_by_name else f"<li>{e(a)}</li>" for a in C["areas"][lang])
     contact = f'''
 <section class="sec" id="contact">
   <div class="wrap">
@@ -476,6 +488,8 @@ def article_page(a):
         elif kind == "p": out.append(f"<p>{inline(val)}</p>")
         elif kind == "ul": out.append('<ul class="ticks">' + "".join(f"<li>{icon('check')}<span>{inline(x)}</span></li>" for x in val) + "</ul>")
         elif kind == "ol": out.append('<ol class="art__ol">' + "".join(f"<li>{inline(x)}</li>" for x in val) + "</ol>")
+        elif kind == "code": out.append(f'<pre class="art__code" dir="ltr"><code>{e(val)}</code></pre>')
+        elif kind == "h3": out.append(f"<h3>{e(val)}</h3>")
         elif kind == "tip": out.append(f'<aside class="art__tip">{icon("star")}<p>{inline(val)}</p></aside>')
     qa = "".join(f'<details><summary>{e(q)}<span class="pm" aria-hidden="true"></span></summary><p>{e(x)}</p></details>' for q, x in a.get("faq", []))
     others = [x for x in ARTICLES if x is not a]
@@ -636,6 +650,171 @@ def about_page(lang):
     return page(lang, main, path, title=U["about_page_title"], desc=U["about_page_desc"], ld=ld)
 
 
+# ================================================================ services & cities
+def svc_order():
+    """Landing-page slugs in the same order as content.json services."""
+    return list(LAND.get("services", {}))
+
+
+def faq_ld(url, lang, pairs):
+    return {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+
+
+def faq_block(pairs):
+    return '<div class="faq__list">' + "".join(
+        f'<details><summary>{e(q)}<span class="pm" aria-hidden="true"></span></summary><p>{e(a)}</p></details>' for q, a in pairs) + "</div>"
+
+
+def rel_card(lang, q):
+    U = C["ui"][lang]
+    return (f'<a class="rel" href="{home_of(lang)}work/{q["slug"]}/" style="--c:{q["color"]}"><span class="more__ic">{icon(q["icon"])}</span>'
+            f'<span><b>{e(q[lang]["name"])}</b><small>{e(U["groups"][GROUP.get(q["cat"], "business")])}</small></span></a>')
+
+
+def svc_cards(lang, skip=None):
+    home = home_of(lang)
+    return '<div class="svcs">' + "".join(f'''
+<a class="svc rv" href="{home}services/{k}/">
+  <span class="svc__ic">{icon(v["icon"])}</span>
+  <h3>{e(v[lang]["title"])}</h3>
+  <p>{e(v[lang]["desc"])}</p>
+  <span class="svc__go">{e(LAND["ui"][lang]["learn_more"])}{ICONS["arrow"]}</span>
+</a>''' for k, v in LAND["services"].items() if k != skip) + "</div>"
+
+
+def city_chips(lang, skip=None):
+    home = home_of(lang)
+    return '<ul class="cities">' + "".join(
+        f'<li><a href="{home}hire/{k}/">{e(v[lang]["name"])}</a></li>' for k, v in LAND["cities"].items() if k != skip) + "</ul>"
+
+
+def wa_text_link(text):
+    return f"https://wa.me/{SITE['whatsapp']}?text={quote(text)}"
+
+
+def cta_box(lang, wa, title=None, lead=None):
+    U = C["ui"][lang]
+    return f'''<div class="cta pj__cta">
+      <div class="cta__deco" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>{e(title or U["contact_title"])}</h2>
+      <p>{e(lead or U["contact_lead"])}</p>
+      <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a>
+      <a class="btn btn--light btn--lg" href="mailto:{SITE["email"]}">{ICONS["mail"]}{e(U["contact_email"])}</a></div>
+    </div>'''
+
+
+def services_index(lang):
+    U, L = C["ui"][lang], LAND["ui"][lang]
+    home, path = home_of(lang), "services/"
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(U["home"])}</a><span>/</span><span aria-current="page">{e(L["services"])}</span></nav>
+    <h1>{e(L["services_h1"])}</h1>
+    <p class="pj__lead">{e(L["services_lead"])}</p>
+    {svc_cards(lang)}
+    <h2 class="pj__h">{e(L["cities"])}</h2>
+    {city_chips(lang)}
+    {cta_box(lang, wa_link(lang))}
+  </div>
+</section>'''
+    url = page_url(lang) + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": L["services_h1"], "inLanguage": lang,
+         "hasPart": [{"@type": "Service", "name": v[lang]["title"], "url": f"{url}{k}/"} for k, v in LAND["services"].items()]},
+        crumbs(lang, [(U["home"], page_url(lang)), (L["services"], url)])]}, ensure_ascii=False, indent=1)
+    sfx = " | مايكل عادل" if lang == "ar" else " | Michael Adel"
+    return page(lang, main, path, title=L["services_h1"] + sfx, desc=L["services_desc"], ld=ld)
+
+
+def service_page(lang, slug):
+    U, L, S = C["ui"][lang], LAND["ui"][lang], LAND["services"][slug]
+    s, home, path = S[lang], home_of(lang), f"services/{slug}/"
+    wa = wa_text_link(s["title"] + " — " + U["wa_text"])
+    proj = {p["slug"]: p for p in C["projects"]}
+    rel = [proj[x] for x in S["related"] if x in proj and has_page(proj[x])]
+    steps = "".join(f'<li class="rv"><span class="num">{i + 1}</span><h3>{e(x[lang][0])}</h3><p>{e(x[lang][1])}</p></li>' for i, x in enumerate(C["steps"]))
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(U["home"])}</a><span>/</span><a href="{home}services/">{e(L["services"])}</a><span>/</span><span aria-current="page">{e(s["title"])}</span></nav>
+    <div class="pj__head" style="--c:var(--pri)"><span class="pj__ic">{icon(S["icon"])}</span><h1>{e(s["h1"])}</h1></div>
+    <p class="pj__lead">{e(s["intro"])}</p>
+    <div class="btns"><a class="btn btn--wa" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(L["service_cta"])}</a>{f'<a class="btn btn--ghost" href="#examples">{e(L["examples"])}{ICONS["arrow"]}</a>' if rel else ""}</div>
+    <h2 class="pj__h">{e(L["deliverables"])}</h2>
+    <ul class="ticks pj__feats">{"".join(f"<li>{icon('check')}{e(x)}</li>" for x in s["deliverables"])}</ul>
+    {f'<h2 class="pj__h" id="examples">{e(L["examples"])}</h2><div class="rels">' + "".join(rel_card(lang, q) for q in rel) + "</div>" if rel else ""}
+    <h2 class="pj__h">{e(U["process_title"])}</h2>
+    <ol class="steps" data-line>{steps}</ol>
+    <h2 class="pj__h">{e(L["faq"])}</h2>
+    {faq_block(s["faq"])}
+    <h2 class="pj__h">{e(L["other_services"])}</h2>
+    {svc_cards(lang, skip=slug)}
+    <h2 class="pj__h">{e(L["cities"])}</h2>
+    {city_chips(lang)}
+    {cta_box(lang, wa)}
+  </div>
+</section>'''
+    url = page_url(lang) + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "@id": url + "#service", "url": url, "name": s["title"], "description": s["desc"],
+         "serviceType": S["en"]["title"], "inLanguage": lang, "provider": {"@id": f"{BASE}/#person"},
+         "areaServed": [{"@type": "Place", "name": a} for a in C["areas"]["en"]]},
+        faq_ld(url, lang, s["faq"]),
+        {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "alternateName": SITE["name"]["ar"], "url": BASE + "/"},
+        crumbs(lang, [(U["home"], page_url(lang)), (L["services"], page_url(lang) + "services/"), (s["title"], url)])]}, ensure_ascii=False, indent=1)
+    sfx = " | مايكل عادل" if lang == "ar" else " | Michael Adel"
+    return page(lang, main, path, title=s["h1"] + sfx, desc=s["desc"], ld=ld)
+
+
+FEATURED = ["el-hawy", "my-network", "dr-mena-fawzy", "kyrillos-kased", "dahab", "elmnasa"]
+
+
+def city_page(lang, slug):
+    U, L = C["ui"][lang], LAND["ui"][lang]
+    c, common = LAND["cities"][slug][lang], LAND["city_common"][lang]
+    home, path = home_of(lang), f"hire/{slug}/"
+    wa = wa_text_link(c["h1"] + " — " + U["wa_text"])
+    q0 = f"بتشتغل مع عملاء في {c['name']}؟" if lang == "ar" else f"Do you work with clients in {c['name']}?"
+    faq = [(q0, c["intro"])] + [tuple(x) for x in common["faq"]]
+    proj = {p["slug"]: p for p in C["projects"]}
+    work = "".join(rel_card(lang, proj[x]) for x in FEATURED if x in proj and has_page(proj[x]))
+    main = f'''
+<section class="sec pj">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(U["home"])}</a><span>/</span><a href="{home}services/">{e(L["services"])}</a><span>/</span><span aria-current="page">{e(c["name"])}</span></nav>
+    <span class="tag">{e(L["areas_kicker"])} {e(c["name"])}</span>
+    <h1>{e(c["h1"])}</h1>
+    <p class="pj__lead">{e(c["intro"])}</p>
+    <div class="btns"><a class="btn btn--wa" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["cta_primary"])}</a><a class="btn btn--ghost" href="{home}#work">{e(U["cta_secondary"])}{ICONS["arrow"]}</a></div>
+    <h2 class="pj__h">{e(L["city_why"])}</h2>
+    <ul class="ticks pj__feats">{"".join(f"<li>{icon('check')}{e(x)}</li>" for x in common["why"])}</ul>
+    <h2 class="pj__h">{e(L["city_services"])}</h2>
+    {svc_cards(lang)}
+    <h2 class="pj__h">{e(L["examples"])}</h2>
+    <div class="rels">{work}</div>
+    <h2 class="pj__h">{e(L["faq"])}</h2>
+    {faq_block(faq)}
+    <h2 class="pj__h">{e(L["cities"])}</h2>
+    {city_chips(lang, skip=slug)}
+    {cta_box(lang, wa)}
+  </div>
+</section>'''
+    url = page_url(lang) + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfessionalService", "@id": url + "#service", "url": url, "name": c["h1"],
+         "telephone": SITE["phone"], "email": SITE["email"], "image": f"{BASE}/assets/og.jpg",
+         "founder": {"@id": f"{BASE}/#person"}, "areaServed": {"@type": "Place", "name": LAND["cities"][slug]["en"]["name"]},
+         "serviceType": [v["en"]["title"] for v in LAND["services"].values()]},
+        faq_ld(url, lang, faq),
+        {"@type": "Person", "@id": f"{BASE}/#person", "name": SITE["name"]["en"], "alternateName": SITE["name"]["ar"], "url": BASE + "/"},
+        crumbs(lang, [(U["home"], page_url(lang)), (L["services"], page_url(lang) + "services/"), (c["name"], url)])]}, ensure_ascii=False, indent=1)
+    sfx = " | مايكل عادل" if lang == "ar" else " | Michael Adel"
+    desc = c["intro"] if len(c["intro"]) <= 158 else c["intro"][:155].rsplit(" ", 1)[0] + "…"
+    return page(lang, main, path, title=c["h1"] + sfx, desc=desc, ld=ld)
+
+
 def llms():
     """Plain-text summary for AI assistants (llmstxt.org)."""
     U, S = C["ui"]["en"], SITE
@@ -650,6 +829,8 @@ def llms():
         dl = f" ({p['downloads']} downloads)" if p.get("downloads") else ""
         out.append(f"- {p['en']['name']}{dl}: {p['en']['desc']}" + (f" {link}" if link else ""))
     out += ["", "## Pages", f"- About: {page_url('en')}about/ ({page_url('ar')}about/)"]
+    out += [f"- Service — {v['en']['title']}: {page_url('en')}services/{k}/" for k, v in LAND["services"].items()]
+    out += [f"- {v['en']['h1']}: {page_url('en')}hire/{k}/" for k, v in LAND["cities"].items()]
     out += [f"- {p['en']['name']}: {page_url('en')}work/{p['slug']}/" for p in C["projects"] if has_page(p)]
     out += ["", "## Articles (Arabic)"] + [f"- {a['title']}: {page_url('ar')}blog/{a['slug']}/ — {a['desc']}" for a in ARTICLES]
     out += ["", "## About", U["about_body"], "",
@@ -675,6 +856,8 @@ def main():
     (DIST / "ar" / "index.html").write_text(build("ar"), encoding="utf-8")
 
     paths = ["", "about/"] + [f"work/{p['slug']}/" for p in C["projects"] if has_page(p)]
+    if LAND["services"]:
+        paths += ["services/"] + [f"services/{k}/" for k in LAND["services"]] + [f"hire/{k}/" for k in LAND["cities"]]
     for lang in ("en", "ar"):
         base = DIST if lang == "en" else DIST / "ar"
         (base / "about").mkdir(parents=True)
@@ -683,6 +866,16 @@ def main():
             if has_page(p):
                 d = base / "work" / p["slug"]; d.mkdir(parents=True)
                 (d / "index.html").write_text(project_page(lang, p), encoding="utf-8")
+
+        if LAND["services"]:
+            (base / "services").mkdir()
+            (base / "services" / "index.html").write_text(services_index(lang), encoding="utf-8")
+            for k in LAND["services"]:
+                d = base / "services" / k; d.mkdir()
+                (d / "index.html").write_text(service_page(lang, k), encoding="utf-8")
+            for k in LAND["cities"]:
+                d = base / "hire" / k; d.mkdir(parents=True)
+                (d / "index.html").write_text(city_page(lang, k), encoding="utf-8")
 
     if ARTICLES:
         (DIST / "ar" / "blog").mkdir()
