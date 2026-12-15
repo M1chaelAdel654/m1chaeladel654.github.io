@@ -138,7 +138,11 @@
       "journey": "Journey",
       "what_i_do": "What I do",
       "find_me": "Find me online",
-      "try_wa_noname": "Hi Michael, I tried the app preview on your site. My business type: {type}. I'd like to know more"
+      "try_wa_noname": "Hi Michael, I tried the app preview on your site. My business type: {type}. I'd like to know more",
+      "try_live": "Live preview",
+      "try_nav_home": "Home",
+      "try_sections": "Sections",
+      "try_all": "See all"
     },
     "ar": {
       "nav": {
@@ -263,7 +267,11 @@
       "art_cta_t": "عندك سؤال عن مشروعك؟",
       "art_cta_l": "ابعتلي على واتساب وهرد عليك بإجابة واضحة.",
       "by": "بقلم",
-      "try_wa_noname": "أهلاً مايكل، جربت شكل التطبيق على موقعك. نوع شغلي: {type}، وعايز أعرف التفاصيل"
+      "try_wa_noname": "أهلاً مايكل، جربت شكل التطبيق على موقعك. نوع شغلي: {type}، وعايز أعرف التفاصيل",
+      "try_live": "معاينة مباشرة",
+      "try_nav_home": "الرئيسية",
+      "try_sections": "الأقسام",
+      "try_all": "الكل"
     }
   },
   "areas": {
@@ -1067,7 +1075,13 @@
             "الدرجات",
             "الاشتراك"
           ],
-          "name": "مستر أحمد للفيزياء"
+          "name": "مستر أحمد للفيزياء",
+          "chip": "بعد ساعتين",
+          "row": [
+            "امتحان الفصل التاني",
+            "درجتك 18 من 20",
+            "ممتاز"
+          ]
         },
         "en": {
           "hi": "Hi, champ 👋",
@@ -1080,8 +1094,21 @@
             "Grades",
             "Subscription"
           ],
-          "name": "Mr. Ahmed Physics"
-        }
+          "name": "Mr. Ahmed Physics",
+          "chip": "In 2 hours",
+          "row": [
+            "Chapter 2 exam",
+            "You scored 18/20",
+            "Great"
+          ]
+        },
+        "icons": [
+          "play",
+          "exam",
+          "chart",
+          "card"
+        ],
+        "row_icon": "exam"
       },
       "clinics": {
         "icon": "stethoscope",
@@ -1096,7 +1123,13 @@
             "مواعيدي",
             "نصايح طبية"
           ],
-          "name": "عيادة د. سارة للأسنان"
+          "name": "عيادة د. سارة للأسنان",
+          "chip": "متاح",
+          "row": [
+            "روشتة جديدة",
+            "من العيادة · امبارح",
+            "جديد"
+          ]
         },
         "en": {
           "hi": "Welcome 🌿",
@@ -1109,8 +1142,21 @@
             "My visits",
             "Health tips"
           ],
-          "name": "Dr. Sara Dental Clinic"
-        }
+          "name": "Dr. Sara Dental Clinic",
+          "chip": "Available",
+          "row": [
+            "New prescription",
+            "From the clinic · yesterday",
+            "New"
+          ]
+        },
+        "icons": [
+          "calendar",
+          "chat",
+          "clock",
+          "heart"
+        ],
+        "row_icon": "file"
       },
       "business": {
         "icon": "ledger",
@@ -1125,7 +1171,13 @@
             "التقارير",
             "المخزن"
           ],
-          "name": "معرض النور للأجهزة"
+          "name": "معرض النور للأجهزة",
+          "chip": "+12%",
+          "row": [
+            "فاتورة #1042",
+            "أحمد محمود · 2,300 ج.م",
+            "مدفوعة"
+          ]
         },
         "en": {
           "hi": "Good morning ☀️",
@@ -1138,8 +1190,21 @@
             "Reports",
             "Stock"
           ],
-          "name": "Al Nour Electronics"
-        }
+          "name": "Al Nour Electronics",
+          "chip": "+12%",
+          "row": [
+            "Invoice #1042",
+            "Ahmed M. · EGP 2,300",
+            "Paid"
+          ]
+        },
+        "icons": [
+          "users",
+          "file",
+          "chart",
+          "box"
+        ],
+        "row_icon": "card"
       }
     },
     "color_names": {

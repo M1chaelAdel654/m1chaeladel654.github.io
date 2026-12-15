@@ -82,15 +82,26 @@
       const w = (words[0] || n).replace(/^ال(?=..)/, ""); // "الشفاء" → ش
       return [...w][0] || "★";
     };
+    const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const txt = (sel, v) => { const el = $(sel); if (el) el.textContent = v ?? ""; };
+    const screen = $("#mkScreen");
     const render = (full) => {
       const n = name();
       $("#mkName").textContent = n;
       $("#mkLogo").textContent = initial(n);
       if (full) {
         const t = types[type];
-        $("#mkHi").textContent = t.hi; $("#mkCard").textContent = t.card; $("#mkVal").textContent = t.value;
-        $("#mkBar").style.width = t.bar + "%";
-        $("#mkTiles").innerHTML = t.tiles.map((x) => `<span class="mk__tile"><i></i>${x.replace(/[<&]/g, "")}</span>`).join("");
+        // fade the screen content out, swap it, fade it back in
+        screen.classList.add("swap");
+        setTimeout(() => {
+          txt("#mkHi", t.hi); txt("#mkCard", t.card); txt("#mkVal", t.value); txt("#mkChip", t.chip);
+          $("#mkBar").style.width = t.bar + "%";
+          $("#mkTiles").innerHTML = t.tiles.map((x, i) => `<span class="mk__tile"><i>${svg(t.icons[i] || "")}</i>${x.replace(/[<&]/g, "")}</span>`).join("");
+          const r = t.row || [];
+          txt("#mkRowT", r[0]); txt("#mkRowS", r[1]); txt("#mkRowB", r[2]);
+          $("#mkRowIc").innerHTML = svg(t.row_icon || "");
+          screen.classList.remove("swap");
+        }, 160);
       }
       const msg = (typed() ? cta.dataset.msg : cta.dataset.msg0).replace("{name}", typed()).replace("{type}", groups[type]);
       cta.href = `https://wa.me/${cta.dataset.num}?text=${encodeURIComponent(msg)}`;

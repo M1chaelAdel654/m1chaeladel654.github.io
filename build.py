@@ -289,11 +289,15 @@ def build(lang):
     # ---------- try your app ----------
     T = C["try"]
     tdef = T["types"]["teachers"][lang]
-    tdata = {k: v[lang] for k, v in T["types"].items()}
+    # each type: its text for this language + the SVG for every tile, so app.js can swap them
+    tdata = {k: {**v[lang], "icons": [MK_ICONS[i] for i in v.get("icons", [])], "row_icon": MK_ICONS.get(v.get("row_icon", ""), "")} for k, v in T["types"].items()}
+    t0 = tdata["teachers"]
     ttypes = "".join(f'<button type="button" class="seg" data-type="{k}" aria-pressed="{str(k == "teachers").lower()}">{icon(v["icon"])}{e(U["groups"][k])}</button>' for k, v in T["types"].items())
     cnames = T.get("color_names", {}).get(lang, T["colors"])
     tcols = "".join(f'<button type="button" class="sw" data-color="{c}" style="--sw:{c}" aria-label="{e(cnames[i])}" title="{e(cnames[i])}" aria-pressed="{str(i == 0).lower()}"></button>' for i, c in enumerate(T["colors"]))
-    tiles = "".join(f'<span class="mk__tile"><i></i>{e(x)}</span>' for x in tdef["tiles"])
+    tiles = "".join(f'<span class="mk__tile"><i>{mk_svg(t0["icons"][n])}</i>{e(x)}</span>' for n, x in enumerate(tdef["tiles"]))
+    dname = tdef.get("name", U["try_default"])
+    row = tdef.get("row", ["", "", ""])
     tryit = f'''
 <section class="sec try" id="try">
   <div class="wrap try__grid">
@@ -303,23 +307,32 @@ def build(lang):
       <p class="try__lead">{e(U["try_lead"])}</p>
     </div>
     <div class="try__form rv">
-      <label class="fld"><span>{e(U["try_name"])}</span><input id="tryName" type="text" maxlength="32" placeholder="{e(U["try_name_ph"])}" autocomplete="organization"></label>
-      <div class="fld"><span>{e(U["try_type"])}</span><div class="segs" role="group">{ttypes}</div></div>
-      <div class="fld"><span>{e(U["try_color"])}</span><div class="sws" role="group">{tcols}</div></div>
-      <a class="btn btn--wa" id="tryCta" href="{wa}" target="_blank" rel="noopener" data-msg="{e(U["try_wa"])}" data-msg0="{e(U.get("try_wa_noname", U["try_wa"]))}" data-num="{SITE["whatsapp"]}">{ICONS["wa"]}{e(U["try_cta"])}</a>
-      <p class="try__note">{e(U["try_note"])}</p>
+      <label class="fld"><span><i class="fld__n">1</i>{e(U["try_name"])}</span><input id="tryName" type="text" maxlength="32" placeholder="{e(U["try_name_ph"])}" autocomplete="organization"></label>
+      <div class="fld"><span><i class="fld__n">2</i>{e(U["try_type"])}</span><div class="segs" role="group" aria-label="{e(U["try_type"])}">{ttypes}</div></div>
+      <div class="fld"><span><i class="fld__n">3</i>{e(U["try_color"])}</span><div class="sws" role="group" aria-label="{e(U["try_color"])}">{tcols}</div></div>
+      <div class="try__act">
+        <a class="btn btn--wa btn--lg" id="tryCta" href="{wa}" target="_blank" rel="noopener" data-msg="{e(U["try_wa"])}" data-msg0="{e(U.get("try_wa_noname", U["try_wa"]))}" data-num="{SITE["whatsapp"]}">{ICONS["wa"]}{e(U["try_cta"])}</a>
+        <p class="try__note">{e(U["try_note"])}</p>
+      </div>
     </div>
-    <div class="try__stage" aria-live="polite">
-      <div class="mk" id="mock" style="--mc:{T["colors"][0]}" data-types="{e(json.dumps(tdata, ensure_ascii=False))}" data-default="{e(tdef.get("name", U["try_default"]))}" data-groups="{e(json.dumps(U["groups"], ensure_ascii=False))}">
-        <div class="mk__notch"></div>
-        <div class="mk__screen">
-          <div class="mk__head"><span class="mk__logo" id="mkLogo">{e(mk_initial(tdef.get("name", U["try_default"])))}</span><div><small id="mkHi">{e(tdef["hi"])}</small><b id="mkName">{e(tdef.get("name", U["try_default"]))}</b></div></div>
-          <div class="mk__card"><small id="mkCard">{e(tdef["card"])}</small><strong id="mkVal">{e(tdef["value"])}</strong><div class="mk__bar"><i id="mkBar" style="width:{tdef["bar"]}%"></i></div></div>
-          <div class="mk__tiles" id="mkTiles">{tiles}</div>
-          <div class="mk__nav"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="try__stage">
+      <span class="live"><i></i>{e(U.get("try_live", "Live preview"))}</span>
+      <div class="mk" id="mock" style="--mc:{T["colors"][0]}" aria-live="polite" data-types="{e(json.dumps(tdata, ensure_ascii=False))}" data-default="{e(dname)}" data-groups="{e(json.dumps(U["groups"], ensure_ascii=False))}">
+        <div class="mk__screen" id="mkScreen">
+          <div class="mk__status" dir="ltr" aria-hidden="true"><b>9:41</b><span class="mk__island"></span><span class="mk__sys">{MK_STATUS}</span></div>
+          <div class="mk__top">
+            <div class="mk__head"><span class="mk__logo" id="mkLogo">{e(mk_initial(dname))}</span><div class="mk__who"><small id="mkHi">{e(tdef["hi"])}</small><b id="mkName">{e(dname)}</b></div><span class="mk__bell" aria-hidden="true">{mk_svg(MK_ICONS["bell"])}</span></div>
+          </div>
+          <div class="mk__body">
+            <div class="mk__card"><div class="mk__cardtop"><small id="mkCard">{e(tdef["card"])}</small><em id="mkChip">{e(tdef.get("chip", ""))}</em></div><strong id="mkVal">{e(tdef["value"])}</strong><div class="mk__bar"><i id="mkBar" style="width:{tdef["bar"]}%"></i></div></div>
+            <div class="mk__label"><b>{e(U.get("try_sections", "Sections"))}</b><small>{e(U.get("try_all", "See all"))}</small></div>
+            <div class="mk__tiles" id="mkTiles">{tiles}</div>
+            <div class="mk__row"><i id="mkRowIc">{mk_svg(t0["row_icon"])}</i><span><b id="mkRowT">{e(row[0])}</b><small id="mkRowS">{e(row[1])}</small></span><em id="mkRowB">{e(row[2])}</em></div>
+          </div>
+          <div class="mk__nav" aria-hidden="true"><span class="on">{mk_svg(MK_ICONS["home"])}<b>{e(U.get("try_nav_home", "Home"))}</b></span><span>{mk_svg(MK_ICONS["grid"])}</span><span>{mk_svg(MK_ICONS["bell"])}</span><span>{mk_svg(MK_ICONS["user"])}</span></div>
+          <span class="mk__home" aria-hidden="true"></span>
         </div>
       </div>
-      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
     </div>
   </div>
 </section>'''
@@ -722,6 +735,33 @@ def cta_box(lang, wa, title=None, lead=None):
       <div class="btns"><a class="btn btn--wa btn--lg" href="{wa}" target="_blank" rel="noopener">{ICONS["wa"]}{e(U["contact_whatsapp"])}</a>
       <a class="btn btn--light btn--lg" href="mailto:{SITE["email"]}">{ICONS["mail"]}{e(U["contact_email"])}</a></div>
     </div>'''
+
+
+# icons drawn inside the phone mockup of the "try your app" section (24×24, stroked)
+MK_ICONS = {
+    "play": '<path d="M7 4.5v15l12-7.5z"/>',
+    "exam": '<rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    "chart": '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+    "card": '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+    "calendar": '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+    "chat": '<path d="M21 14.5a2 2 0 0 1-2 2H8l-5 4.5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    "heart": '<path d="M19.5 13.6C21 12.1 22 10.6 22 8.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.1 1 3.6 2.5 5.1L12 21z"/>',
+    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    "file": '<path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M15.5 13h-7M15.5 17h-7"/>',
+    "box": '<path d="M21 7.5 12 3 3 7.5v9l9 4.5 9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
+    "bell": '<path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/>',
+    "home": '<path d="m3 10.5 9-7 9 7V20a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H4.5A1.5 1.5 0 0 1 3 20z"/>',
+    "grid": '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+}
+MK_STATUS = ('<svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'
+             '<svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4L13 5.9A7.3 7.3 0 0 0 8 4a7.3 7.3 0 0 0-5 1.9l1.3 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.7c-.4-.4-1-.6-1.6-.6Z"/></svg>'
+             '<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="2" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.5-1 1.5-2s-.7-1.7-1.5-2Z" fill="currentColor" opacity=".5"/></svg>')
+
+
+def mk_svg(paths):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
 
 
 def mk_initial(n):
